@@ -77,17 +77,23 @@ svg{display:block;width:100%;height:100%}
 .badge{display:inline-block;margin-top:.5rem;background:var(--accent);color:var(--on-accent);font-weight:600;font-size:.8rem;padding:.15rem .6rem;border-radius:999px}
 .empty{color:var(--mute)}
 #exp{background:#1E1B16;color:#FFFFFF;--line:#3A352C;--mute:#A9A398}
-.exp{list-style:none;margin:0;padding:0}
-.exp li{display:grid;grid-template-columns:11rem 1fr;gap:1rem 2rem;padding:1.5rem 0;border-top:1px solid var(--line)}
-.exp li:last-child{border-bottom:1px solid var(--line)}
-.exp .when{color:var(--accent)}
-.exp h3{font-size:1.7rem;color:#FFFFFF;font-weight:700}
-.exp p{color:var(--mute);margin-top:.4rem;max-width:44rem}
-.exp p.org{color:var(--accent)}
-.exp ul{margin:.8rem 0 0;padding-left:1.1rem;color:var(--mute);max-width:44rem}
-.exp ul li{display:list-item;border:0;padding:.2rem 0}
-.exp ul li:last-child{border:0}
-@media (max-width:720px){.exp li{grid-template-columns:1fr;gap:.3rem}}
+.exp{list-style:none;margin:0;padding: .65rem 1.25rem;background:#181612;border:1px solid var(--line);border-radius:20px}
+.exp>li+li{border-top:1px solid var(--line)}
+.exp-entry summary{display:grid;grid-template-columns:48px minmax(0,1fr) auto 16px;align-items:center;gap:1rem;padding:1.05rem .4rem;cursor:pointer;list-style:none;border-radius:8px;transition:background .2s}
+.exp-entry summary::-webkit-details-marker{display:none}
+.exp-entry summary:hover{background:#24211c}
+.exp-logo,.exp-logo-empty{width:48px;height:48px;border-radius:9px;display:block;object-fit:contain;flex:none}
+.exp-logo{background:#14120F}
+.exp-label{display:flex;align-items:baseline;flex-wrap:wrap;gap:.15rem .55rem;min-width:0}
+.exp-title{font:600 1.08rem/1.35 var(--sans);color:#fff}
+.exp-org{color:var(--accent);font-size:.95rem}
+.exp-org::before{content:"· ";color:var(--mute)}
+.exp .when{color:var(--accent);font-size:.95rem;white-space:nowrap}
+.exp-chevron{width:9px;height:9px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg);justify-self:center;transition:transform .2s}
+.exp-entry[open] .exp-chevron{transform:rotate(225deg)}
+.exp-detail{padding:0 2rem 1.2rem 4.4rem;color:var(--mute);max-width:55rem}
+.exp-detail ul{margin:0;padding-left:1.1rem}.exp-detail li+li{margin-top:.35rem}
+@media(max-width:720px){.exp{padding:.35rem .7rem}.exp-entry summary{grid-template-columns:40px minmax(0,1fr) 14px;gap:.3rem .75rem}.exp-logo,.exp-logo-empty{width:40px;height:40px;grid-row:1/3}.exp-label{grid-column:2;display:block}.exp-org{display:block;margin-top:.2rem}.exp-org::before{content:none}.exp .when{grid-column:2;grid-row:2;white-space:normal;font-size:.85rem}.exp-chevron{grid-column:3;grid-row:1/3}.exp-detail{padding:0 .5rem 1rem 3.4rem}}
 .about{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem}
 .about p+p{margin-top:1rem}.about p{max-width:36rem}
 .tools{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:.6rem}
@@ -185,7 +191,21 @@ dialog[open] .frame svg{animation:zoomin .45s ease-out}
 .hero-intro h1{grid-column:1/-1}
 .hero-copy{min-width:0}
 .hero-portrait{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border:1px solid var(--line);border-radius:18px;justify-self:end;margin-top:1.75rem}
-@media(max-width:720px){.hero-intro{grid-template-columns:1fr}.hero-intro h1{grid-column:auto}.hero-portrait{width:min(100%,220px);justify-self:start;grid-row:2;margin-top:1.25rem}}
+@media(max-width:720px){.hero-intro{grid-template-columns:1fr}.hero-intro h1{grid-column:auto}.hero-portrait{width:min(100%,220px);justify-self:start;grid-row:3;margin-top:1.25rem}}
+
+.availability{grid-column:1/-1;display:flex;align-items:center;gap:.65rem;color:#247643;font-size:.95rem;font-weight:600;margin-bottom:1.1rem}
+:root[data-theme="dark"] .availability{color:#83d6a0}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .availability{color:#83d6a0}}
+.availability-dot{width:9px;height:9px;flex:none;background:currentColor;border-radius:50%;box-shadow:0 0 0 4px rgba(79,181,112,.17)}
+#beyond{background:var(--panel)}
+.beyond-intro{color:var(--mute);max-width:44rem;margin:-.9rem 0 2rem}
+.beyond-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.75rem,2.5vw,1.75rem)}
+.beyond-slot{aspect-ratio:3/4;overflow:hidden;border:1px dashed var(--line);border-radius:8px;display:grid;place-items:center;background:var(--bg);color:var(--mute);font-size:.9rem;position:relative}
+.beyond-slot img{width:100%;height:100%;object-fit:cover;display:block}
+@media(max-width:540px){.beyond-grid{gap:.5rem}.beyond-slot{font-size:.75rem}}
+.back-top{position:fixed;right:clamp(1rem,3vw,2rem);bottom:calc(1.25rem + env(safe-area-inset-bottom,0px));z-index:35;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--accent);color:var(--on-accent);display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 16px #0003;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(10px);transition:opacity .2s,transform .2s,visibility .2s}
+.back-top.visible{opacity:1;visibility:visible;pointer-events:auto;transform:none}.back-top:hover{transform:translateY(-3px)}.back-top svg{width:22px;height:22px}
+@media(prefers-reduced-motion:reduce){.back-top{transition:none}}
 </style>
 </head>
 <body>
@@ -225,6 +245,7 @@ dialog[open] .frame svg{animation:zoomin .45s ease-out}
 <div class="hero">
   <div class="wrap">
     <div class="hero-intro">
+    <div class="availability"><span class="availability-dot" aria-hidden="true"></span>Available for Summer 2027 Internships</div>
     <h1><span class="w"><span style="--i:0">Hey,</span></span> <span class="w"><span style="--i:1">I’m</span></span> <span class="w"><span style="--i:2"><i>Isaac.</i></span></span></h1>
     <div class="hero-copy">
     <p class="sub">I’m a San Francisco-based marketing student with a passion for graphic design, content creation and brand storytelling. I turn ideas into posts, posters and campaigns that people actually stop for. Through my leadership in Alpha Kappa Psi – Psi Kappa Chapter at SFSU, I’ve helped grow chapter membership, strengthen its brand identity and expand its social media presence.</p>
@@ -264,12 +285,13 @@ dialog[open] .frame svg{animation:zoomin .45s ease-out}
 <section id="exp">
   <div class="wrap">
     <div class="sec-head"><h2>Where I’ve Been</h2></div>
-    <ul class="exp">
-      <li class="rv"><div class="when">Feb 2021 to Present</div><div><h3>Freelance Graphic Designer</h3><p>Run an online design business, providing personalized, collaborative service to 25+ recurring clients.</p></div></li>
-      
-      <li class="rv"><div class="when">May to Dec 2024</div><div><h3>Vice President of Marketing</h3><p class="org">Alpha Kappa Psi, Psi Kappa Chapter at SFSU</p><ul><li>Ran the chapter Instagram with curated content that reached over 10k people and drove a 300% increase in chapter membership.</li><li>Designed flyers, banners, posters and a bulletin board to carry key messages across Instagram, TikTok and campus.</li><li>Managed the chapter website so content and design stayed current.</li></ul></div></li><li class="rv"><div class="when">Dec 2023 to May 2024</div><div><h3>Director of Marketing</h3><p class="org">Alpha Kappa Psi, Psi Kappa Chapter at SFSU</p><ul><li>Worked on strategic marketing initiatives to raise the chapter’s brand visibility and engagement.</li><li>Helped plan and run recruitment campaigns that attracted new members and strengthened the chapter’s reputation.</li><li>Partnered with the executive board to plan and promote events, which increased attendance and participation.</li></ul></div></li><li class="rv"><div class="when">Sep to Dec 2023</div><div><h3>Marketing Coordinator</h3><p class="org">Alpha Kappa Psi, Psi Kappa Chapter at SFSU</p><ul><li>Produced graphics, videos and written materials that showcased the class’s identity and achievements.</li><li>Planned and ran targeted marketing strategies to raise the class’s visibility and engagement.</li><li>Introduced creative initiatives that strengthened the class’s brand and built unity among members.</li></ul></div></li>
-      <li class="rv"><div class="when">Aug 2020 to Aug 2023</div><div><h3>YouTube and TikTok Creator</h3><p>Edited and designed content in Vegas Pro and Photoshop for an audience of 1,500+ followers.</p></div></li>
-      <li class="rv"><div class="when">Expected May 2027</div><div><h3>San Francisco State University</h3><p>B.S. in Business Administration, Marketing concentration. GPA 3.78.</p></div></li>
+    <ul class="exp rv">
+      <li><details class="exp-entry"><summary><span class="exp-logo-empty" aria-hidden="true"></span><span class="exp-label"><span class="exp-title">Freelance Graphic Designer</span></span><span class="when">Feb 2021 to Present</span><span class="exp-chevron" aria-hidden="true"></span></summary><div class="exp-detail"><p>Run an online design business, providing personalized, collaborative service to 25+ recurring clients.</p></div></details></li>
+      <li><details class="exp-entry"><summary><img class="exp-logo" src="images/akpsi-logo.webp" alt="" width="48" height="48"><span class="exp-label"><span class="exp-title">Vice President of Marketing</span><span class="exp-org">Alpha Kappa Psi, Psi Kappa Chapter at SFSU</span></span><span class="when">May to Dec 2024</span><span class="exp-chevron" aria-hidden="true"></span></summary><div class="exp-detail"><ul><li>Ran the chapter Instagram with curated content that reached over 10k people and drove a 300% increase in chapter membership.</li><li>Designed flyers, banners, posters and a bulletin board to carry key messages across Instagram, TikTok and campus.</li><li>Managed the chapter website so content and design stayed current.</li></ul></div></details></li>
+      <li><details class="exp-entry"><summary><img class="exp-logo" src="images/akpsi-logo.webp" alt="" width="48" height="48"><span class="exp-label"><span class="exp-title">Director of Marketing</span><span class="exp-org">Alpha Kappa Psi, Psi Kappa Chapter at SFSU</span></span><span class="when">Dec 2023 to May 2024</span><span class="exp-chevron" aria-hidden="true"></span></summary><div class="exp-detail"><ul><li>Worked on strategic marketing initiatives to raise the chapter’s brand visibility and engagement.</li><li>Helped plan and run recruitment campaigns that attracted new members and strengthened the chapter’s reputation.</li><li>Partnered with the executive board to plan and promote events, which increased attendance and participation.</li></ul></div></details></li>
+      <li><details class="exp-entry"><summary><img class="exp-logo" src="images/akpsi-logo.webp" alt="" width="48" height="48"><span class="exp-label"><span class="exp-title">Marketing Coordinator</span><span class="exp-org">Alpha Kappa Psi, Psi Kappa Chapter at SFSU</span></span><span class="when">Sep to Dec 2023</span><span class="exp-chevron" aria-hidden="true"></span></summary><div class="exp-detail"><ul><li>Produced graphics, videos and written materials that showcased the class’s identity and achievements.</li><li>Planned and ran targeted marketing strategies to raise the class’s visibility and engagement.</li><li>Introduced creative initiatives that strengthened the class’s brand and built unity among members.</li></ul></div></details></li>
+      <li><details class="exp-entry"><summary><span class="exp-logo-empty" aria-hidden="true"></span><span class="exp-label"><span class="exp-title">YouTube and TikTok Creator</span></span><span class="when">Aug 2020 to Aug 2023</span><span class="exp-chevron" aria-hidden="true"></span></summary><div class="exp-detail"><p>Edited and designed content in Vegas Pro and Photoshop for an audience of 1,500+ followers.</p></div></details></li>
+      <li><details class="exp-entry"><summary><span class="exp-logo-empty" aria-hidden="true"></span><span class="exp-label"><span class="exp-title">San Francisco State University</span></span><span class="when">Expected May 2027</span><span class="exp-chevron" aria-hidden="true"></span></summary><div class="exp-detail"><p>B.S. in Business Administration, Marketing concentration. GPA 3.78.</p></div></details></li>
     </ul>
   </div>
 </section>
@@ -294,6 +316,18 @@ dialog[open] .frame svg{animation:zoomin .45s ease-out}
   </div>
 </section>
 
+<section id="beyond">
+  <div class="wrap">
+    <div class="sec-head"><h2>Beyond the Work</h2></div>
+    <p class="beyond-intro">A glimpse into my life outside of marketing and design.</p>
+    <div class="beyond-grid" aria-label="Personal photography gallery">
+      <div class="beyond-slot" data-photo-slot="1"><span>Photo 01</span></div>
+      <div class="beyond-slot" data-photo-slot="2"><span>Photo 02</span></div>
+      <div class="beyond-slot" data-photo-slot="3"><span>Photo 03</span></div>
+    </div>
+  </div>
+</section>
+
 <section id="contact">
   <div class="wrap">
     <h2>Want to Make Something?</h2>
@@ -312,11 +346,15 @@ dialog[open] .frame svg{animation:zoomin .45s ease-out}
     <div class="links">
       <a href="https://www.linkedin.com/in/isaac-wong-iw/" target="_blank" rel="noopener">LinkedIn</a>
       <a href="#" id="resume">Resume</a>
+      <a href="https://www.instagram.com/isaacc.wongg/" target="_blank" rel="noopener noreferrer">Instagram</a>
+      <a href="https://www.tiktok.com/@isaacc.wongg?lang=en" target="_blank" rel="noopener noreferrer">TikTok</a>
     </div>
   </div>
 </section>
 </main>
 <footer><div class="wrap">© 2026 Isaac Wong. Designed and built in San Francisco.</div></footer>
+
+<button type="button" class="back-top" id="backTop" aria-label="Back to top" title="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 
 <dialog id="modal" aria-labelledby="mTitle">
   <div class="mhead"><span class="meta" id="mMeta"></span><button class="pill" id="mClose" type="button">Close</button></div>
@@ -446,6 +484,11 @@ fr.forEach(function(f,i){f.style.setProperty("--n",i)});
 function count(){fr.forEach(function(f){var b=f.querySelector("b"),m=b.textContent.match(/^(\d+)(.*)$/);if(!m)return;var n=+m[1],s=m[2],t0=null;function step(t){if(t0===null)t0=t;var k=Math.min((t-t0)/1300,1),e=1-Math.pow(1-k,3);b.textContent=Math.round(n*e)+s;if(k<1)requestAnimationFrame(step)}requestAnimationFrame(step)})}
 if(rm||!("IntersectionObserver" in window)){strip.classList.add("in")}
 else{var sio=new IntersectionObserver(function(es){if(es[0].isIntersecting){strip.classList.add("in");count();sio.disconnect()}},{threshold:.3});sio.observe(strip)}
+/* back to top */
+var backTop=document.getElementById("backTop");
+function syncBackTop(){backTop.classList.toggle("visible",window.scrollY>450)}
+window.addEventListener("scroll",syncBackTop,{passive:true});syncBackTop();
+backTop.addEventListener("click",function(){window.scrollTo({top:0,behavior:rm?"instant":"smooth"})});
 /* scroll progress */
 var pg=document.querySelector(".prog");
 function prog(){var h=document.documentElement,m=h.scrollHeight-h.clientHeight;pg.style.transform="scaleX("+(m>0?h.scrollTop/m:0)+")"}
@@ -456,8 +499,8 @@ if(reduce||!("IntersectionObserver" in window)){rv.forEach(function(el){el.class
 else{var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.12});rv.forEach(function(el){io.observe(el)})}
 if("IntersectionObserver" in window){
  var ls=[].slice.call(document.querySelectorAll(".menu a"));
- var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){ls.forEach(function(l){l.classList.toggle("on",l.getAttribute("href")==="#"+e.target.id)})}})},{rootMargin:"-45% 0px -50% 0px"});
- ["work","services","exp","about","contact"].forEach(function(id){so.observe(document.getElementById(id))});
+ var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){ls.forEach(function(l){l.classList.toggle("on",l.getAttribute("href")==="#"+(e.target.id==="beyond"?"about":e.target.id))})}})},{rootMargin:"-45% 0px -50% 0px"});
+ ["work","services","exp","about","beyond","contact"].forEach(function(id){so.observe(document.getElementById(id))});
 }
 })();
 </script>
