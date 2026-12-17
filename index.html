@@ -54,8 +54,10 @@ header.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;backgroun
 .frame-s span{font-size:.95rem;color:#CFC8BA}
 @media (max-width:720px){.strip{grid-template-columns:1fr 1fr}}
 .ticker{overflow:hidden;border-block:1px solid var(--line);padding:.8rem 0;white-space:nowrap;font:500 .9rem var(--sans);letter-spacing:.08em}
-.ticker div{display:inline-block;padding-left:100%;animation:run 38s linear infinite}
-@keyframes run{to{transform:translateX(-100%)}}
+.ticker .ticker-track{display:flex;width:max-content;animation:run 18s linear infinite;will-change:transform}
+.ticker .ticker-group{display:flex;flex:none;min-width:100vw;justify-content:space-around;align-items:center}
+.ticker .ticker-group span{flex:none;padding-right:1.25rem}
+@keyframes run{to{transform:translateX(-50%)}}
 section{padding:clamp(3.5rem,7vw,6rem) 0}
 .sec-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:1.5rem;margin-bottom:2.25rem}
 .sec-head h2{font-size:clamp(2.4rem,5.5vw,4rem)}
@@ -65,8 +67,8 @@ section{padding:clamp(3.5rem,7vw,6rem) 0}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1.75rem}
 .card{all:unset;box-sizing:border-box;display:block;cursor:pointer;text-align:left}
 .card:focus-visible{outline:3px solid var(--accent);outline-offset:5px}
-.card .art video{display:block;width:100%;height:100%;object-fit:contain;background:#14120F;pointer-events:none}
-.card .art{aspect-ratio:4/5;overflow:hidden;border-radius:3px;transition:transform .35s}
+.card .art video{display:block;width:100%;height:100%;object-fit:cover;background:#14120F;pointer-events:none}
+.card .art{aspect-ratio:16/9;overflow:hidden;border-radius:3px;transition:transform .35s}
 .card:hover .art{transform:translateY(-6px) rotate(-.6deg)}
 .card h3{font-size:1.65rem;margin-top:1rem}
 .card .meta{color:var(--mute);font-size:.95rem;margin-top:.3rem}
@@ -160,7 +162,7 @@ dialog[open] .frame svg{animation:zoomin .45s ease-out}
 .cols>div{animation:rise .55s cubic-bezier(.2,.8,.2,1) both}
 .cols>div:nth-child(1){animation-delay:.1s}.cols>div:nth-child(2){animation-delay:.18s}.cols>div:nth-child(3){animation-delay:.26s}.cols>div:nth-child(4){animation-delay:.34s}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}dialog[open]{animation:none}.card .art,.card .art svg,.btn{transition:none}.ticker div{animation:none;padding-left:0}.ticker{overflow:auto}body{transition:none}.w>span{transform:none;animation:none}.hero p.sub,.hero .btn{opacity:1;transform:none;animation:none}.strip .frame-s,.strip.in .frame-s{opacity:1;transform:none;animation:none}.cols>div,dialog[open] .frame svg{animation:none}.prog{display:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}dialog[open]{animation:none}.card .art,.card .art svg,.btn{transition:none}.ticker .ticker-track{animation:none;will-change:auto}.ticker .ticker-group[aria-hidden="true"]{display:none}.ticker{overflow:auto}body{transition:none}.w>span{transform:none;animation:none}.hero p.sub,.hero .btn{opacity:1;transform:none;animation:none}.strip .frame-s,.strip.in .frame-s{opacity:1;transform:none;animation:none}.cols>div,dialog[open] .frame svg{animation:none}.prog{display:none}}
  .project-links{margin-top:2rem;padding-top:1.5rem;border-top:1px solid var(--line)}
 .project-links h3{font-size:1.5rem;margin-bottom:.85rem}
 .project-link-row{display:flex;flex-wrap:wrap;gap:.65rem}
@@ -227,7 +229,7 @@ dialog[open] .frame svg{animation:zoomin .45s ease-out}
     </div>
   </div>
 </div>
-<div class="ticker" aria-hidden="true"><div>SAN FRANCISCO · MARKETING · GRAPHIC DESIGN · SOCIAL CONTENT · PHOTOGRAPHY · SFSU CLASS OF 2027 · OPEN TO INTERNSHIPS · SAN FRANCISCO · MARKETING · GRAPHIC DESIGN · SOCIAL CONTENT · PHOTOGRAPHY · SFSU CLASS OF 2027 · OPEN TO INTERNSHIPS</div></div>
+<div class="ticker" aria-hidden="true"><div class="ticker-track"><div class="ticker-group"><span>SAN FRANCISCO · MARKETING · GRAPHIC DESIGN · SOCIAL CONTENT · PHOTOGRAPHY · SFSU CLASS OF 2027 · OPEN TO INTERNSHIPS ·</span><span>SAN FRANCISCO · MARKETING · GRAPHIC DESIGN · SOCIAL CONTENT · PHOTOGRAPHY · SFSU CLASS OF 2027 · OPEN TO INTERNSHIPS ·</span></div><div class="ticker-group" aria-hidden="true"><span>SAN FRANCISCO · MARKETING · GRAPHIC DESIGN · SOCIAL CONTENT · PHOTOGRAPHY · SFSU CLASS OF 2027 · OPEN TO INTERNSHIPS ·</span><span>SAN FRANCISCO · MARKETING · GRAPHIC DESIGN · SOCIAL CONTENT · PHOTOGRAPHY · SFSU CLASS OF 2027 · OPEN TO INTERNSHIPS ·</span></div></div></div>
 
 <section id="work">
   <div class="wrap">
@@ -318,6 +320,10 @@ ig:'<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" xmlns="http:
 design:'<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="500" fill="#1A1712"/><rect x="60" y="70" width="210" height="280" fill="#F1ECE1" transform="rotate(-8 165 210)"/><rect x="120" y="110" width="210" height="280" fill="#82C5F4" transform="rotate(5 225 250)"/><circle cx="225" cy="230" r="58" fill="#1A1712"/><circle cx="225" cy="230" r="22" fill="#F1ECE1"/><text x="40" y="450" font-family="Georgia,serif" font-size="34" font-style="italic" fill="#F1ECE1">made for you</text></svg>',
 yt:'<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="500" fill="#F1ECE1"/><rect x="0" y="0" width="400" height="22" fill="#1A1712"/><rect x="0" y="478" width="400" height="22" fill="#1A1712"/><rect x="40" y="90" width="320" height="200" fill="#1A1712"/><polygon points="175,150 175,230 245,190" fill="#82C5F4"/><rect x="40" y="320" width="320" height="10" fill="#CFC7B5"/><rect x="40" y="320" width="190" height="10" fill="#82C5F4"/><text x="40" y="415" font-family="Georgia,serif" font-size="64" fill="#1A1712">150k+</text><text x="42" y="450" font-family="Georgia,serif" font-size="26" font-style="italic" fill="#1A1712">views</text></svg>'
 };
+var landscapeArts={
+ design:'<svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg"><rect width="640" height="360" fill="#1A1712"/><rect x="92" y="50" width="180" height="240" fill="#F1ECE1" transform="rotate(-8 182 170)"/><rect x="150" y="70" width="180" height="240" fill="#82C5F4" transform="rotate(5 240 190)"/><circle cx="240" cy="190" r="50" fill="#1A1712"/><circle cx="240" cy="190" r="19" fill="#F1ECE1"/><text x="380" y="170" font-family="Georgia,serif" font-size="43" font-style="italic" fill="#F1ECE1">made for</text><text x="380" y="220" font-family="Georgia,serif" font-size="43" font-style="italic" fill="#F1ECE1">you</text></svg>',
+ yt:'<svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg"><rect width="640" height="360" fill="#F1ECE1"/><rect width="640" height="16" fill="#1A1712"/><rect y="344" width="640" height="16" fill="#1A1712"/><rect x="32" y="75" width="300" height="188" fill="#1A1712"/><polygon points="155,135 155,203 215,169" fill="#82C5F4"/><rect x="32" y="280" width="300" height="8" fill="#CFC7B5"/><rect x="32" y="280" width="178" height="8" fill="#82C5F4"/><text x="365" y="175" font-family="Georgia,serif" font-size="65" fill="#1A1712">150k+</text><text x="368" y="220" font-family="Georgia,serif" font-size="31" font-style="italic" fill="#1A1712">views</text></svg>'
+};
 var P=[
 {id:"ig",cat:["campaigns","social"],title:"Chapter Instagram & Recruitment Marketing",tag:"Social / Brand",year:"2024",type:"Alpha Kappa Psi, Psi Kappa Chapter",
  lede:"As Director and then Vice President of Marketing, I ran the chapter’s social presence and the visuals around it.",
@@ -339,7 +345,7 @@ var P=[
  out:["150,000+ cumulative lifetime views.","1,500+ followers across channels."]}
 ];
 var grid=document.getElementById("grid"),empty=document.getElementById("empty");
-grid.innerHTML=P.map(function(p,i){return '<button class="card rv" style="transition-delay:'+(i*90)+'ms" data-id="'+p.id+'" data-cat="'+p.cat.join(" ")+'"><div class="art">'+(p.id==='ig'?'<video class="akpsi-preview" src="videos/akpsi-preview.mp4" muted loop playsinline preload="metadata" aria-hidden="true"></video>':arts[p.id])+'</div><h3>'+p.title+'</h3><p class="meta">'+p.tag+', '+p.year+'</p>'+(p.ph?'<span class="badge">Placeholder</span>':'')+'</button>'}).join("");
+grid.innerHTML=P.map(function(p,i){return '<button class="card rv" style="transition-delay:'+(i*90)+'ms" data-id="'+p.id+'" data-cat="'+p.cat.join(" ")+'"><div class="art">'+(p.id==='ig'?'<video class="akpsi-preview" src="videos/akpsi-preview.mp4" muted loop playsinline preload="metadata" aria-hidden="true"></video>':(landscapeArts[p.id]||arts[p.id]))+'</div><h3>'+p.title+'</h3><p class="meta">'+p.tag+', '+p.year+'</p>'+(p.ph?'<span class="badge">Placeholder</span>':'')+'</button>'}).join("");
 var preview=grid.querySelector('.akpsi-preview');
 if(preview){
   preview.muted=true;
