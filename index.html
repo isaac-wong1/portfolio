@@ -165,6 +165,19 @@ dialog[open] .frame svg{animation:zoomin .45s ease-out}
 .project-links h3{font-size:1.5rem;margin-bottom:.85rem}
 .project-link-row{display:flex;flex-wrap:wrap;gap:.65rem}
 .project-link-row a{text-decoration:none;display:inline-block}
+
+#services{border-top:1px solid var(--line)}
+.services-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
+.service{border:1px solid var(--line);border-radius:6px;padding:1.35rem;transition:border-color .2s,transform .2s}
+.service:hover{border-color:var(--accent);transform:translateY(-4px)}
+.service svg{width:32px;height:32px;color:var(--accent);margin-bottom:1rem;filter:drop-shadow(0 0 1px #52758b)}
+.service h3{font-size:1.65rem;margin-bottom:.65rem}.service p{color:var(--mute);font-size:.95rem}
+.work-intro{color:var(--mute);max-width:48rem;margin:-.8rem 0 2rem}
+.project-media{margin-top:2rem;border-top:1px solid var(--line);padding-top:1.5rem}.project-media h3{font-size:1.7rem;margin-bottom:.8rem}.project-media video{display:block;width:auto;max-width:100%;max-height:60vh;margin:1rem auto;border-radius:6px}.project-media p{color:var(--mute)}
+.media-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:1rem}.media-gallery figure{margin:0}.media-gallery img{width:100%;height:auto;display:block;border-radius:5px}.media-gallery figcaption{color:var(--mute);font-size:.9rem;margin-top:.4rem}
+@media(max-width:900px){.services-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.services-grid,.media-gallery{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.service{transition:none}.service:hover{transform:none}}
+.campaign-frame{display:flex;justify-content:center;align-items:center}.campaign-frame video{display:block;width:auto;height:auto;max-width:100%;max-height:62vh;object-fit:contain;border-radius:6px;background:#14120F}
 </style>
 </head>
 <body>
@@ -176,6 +189,7 @@ dialog[open] .frame svg{animation:zoomin .45s ease-out}
     <button class="pill burger" aria-expanded="false" aria-controls="menu">Menu</button>
     <ul class="menu" id="menu">
       <li><a href="#work">Work</a></li>
+      <li><a href="#services">What I Do</a></li>
       <li><a href="#exp">Experience</a></li>
       <li><a href="#about">About</a></li>
       <li><a href="#contact">Contact</a></li>
@@ -223,13 +237,16 @@ dialog[open] .frame svg{animation:zoomin .45s ease-out}
         <button class="tab" data-f="all" aria-pressed="true">All</button>
         <button class="tab" data-f="campaigns" aria-pressed="false">Campaigns</button>
         <button class="tab" data-f="social" aria-pressed="false">Social &amp; Visual</button>
-        <button class="tab" data-f="concept" aria-pressed="false">Concept Work</button>
+
       </div>
     </div>
+    <p class="work-intro">Explore my marketing campaigns, client design work and digital content. Select a project to see the strategy, creative execution and results.</p>
     <div class="grid" id="grid"></div>
     <p class="empty" id="empty" hidden>Nothing in this category yet.</p>
   </div>
 </section>
+
+<section id="services"><div class="wrap"><div class="sec-head"><h2>What I Do</h2></div><div class="services-grid"><article class="service rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19l7-7-7-7-7 7z M12 5V2 M5 12H2 M19 12h3 M12 19v3"/><circle cx="12" cy="12" r="2"/></svg><h3>Graphic Design</h3><p>Digital assets, promotional materials, thumbnails and visual identities.</p></article><article class="service rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18 M7 15l5-5 4 3 5-7 M17 6h4v4"/></svg><h3>Digital Marketing</h3><p>Campaign strategy, audience research and performance analysis.</p></article><article class="service rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg><h3>Content Creation</h3><p>Video editing, social media content and digital storytelling.</p></article><article class="service rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z M3 12l9 5 9-5 M3 16l9 5 9-5"/></svg><h3>Brand Development</h3><p>Brand positioning, visual consistency and audience engagement.</p></article></div></div></section>
 
 <section id="exp">
   <div class="wrap">
@@ -299,8 +316,7 @@ var F='<rect x="0" y="0" width="400" height="500" fill="none"/>';
 var arts={
 ig:'<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="500" fill="#82C5F4"/><g fill="#1A1712"><rect x="30" y="40" width="100" height="100"/><rect x="150" y="40" width="100" height="100" fill="#F1ECE1"/><rect x="270" y="40" width="100" height="100"/><rect x="30" y="160" width="100" height="100" fill="#F1ECE1"/><rect x="150" y="160" width="100" height="100"/><rect x="270" y="160" width="100" height="100" fill="#F1ECE1"/></g><circle cx="200" cy="210" r="30" fill="#82C5F4"/><text x="30" y="400" font-family="Georgia,serif" font-size="96" fill="#1A1712">10k+</text><text x="32" y="450" font-family="Georgia,serif" font-size="30" font-style="italic" fill="#1A1712">reached</text></svg>',
 design:'<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="500" fill="#1A1712"/><rect x="60" y="70" width="210" height="280" fill="#F1ECE1" transform="rotate(-8 165 210)"/><rect x="120" y="110" width="210" height="280" fill="#82C5F4" transform="rotate(5 225 250)"/><circle cx="225" cy="230" r="58" fill="#1A1712"/><circle cx="225" cy="230" r="22" fill="#F1ECE1"/><text x="40" y="450" font-family="Georgia,serif" font-size="34" font-style="italic" fill="#F1ECE1">made for you</text></svg>',
-yt:'<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="500" fill="#F1ECE1"/><rect x="0" y="0" width="400" height="22" fill="#1A1712"/><rect x="0" y="478" width="400" height="22" fill="#1A1712"/><rect x="40" y="90" width="320" height="200" fill="#1A1712"/><polygon points="175,150 175,230 245,190" fill="#82C5F4"/><rect x="40" y="320" width="320" height="10" fill="#CFC7B5"/><rect x="40" y="320" width="190" height="10" fill="#82C5F4"/><text x="40" y="415" font-family="Georgia,serif" font-size="64" fill="#1A1712">150k+</text><text x="42" y="450" font-family="Georgia,serif" font-size="26" font-style="italic" fill="#1A1712">views</text></svg>',
-walk:'<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="500" fill="#E6DFD0"/><rect x="24" y="24" width="172" height="212" fill="#1A1712"/><rect x="204" y="24" width="172" height="212" fill="#82C5F4"/><rect x="24" y="244" width="172" height="212" fill="#82C5F4"/><rect x="204" y="244" width="172" height="212" fill="#1A1712"/><circle cx="110" cy="130" r="48" fill="none" stroke="#F1ECE1" stroke-width="6"/><path d="M204 236 L290 120 L376 236Z" fill="#1A1712"/><path d="M24 456 L110 340 L196 456Z" fill="#1A1712"/><circle cx="290" cy="350" r="28" fill="#F1ECE1"/></svg>'
+yt:'<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="500" fill="#F1ECE1"/><rect x="0" y="0" width="400" height="22" fill="#1A1712"/><rect x="0" y="478" width="400" height="22" fill="#1A1712"/><rect x="40" y="90" width="320" height="200" fill="#1A1712"/><polygon points="175,150 175,230 245,190" fill="#82C5F4"/><rect x="40" y="320" width="320" height="10" fill="#CFC7B5"/><rect x="40" y="320" width="190" height="10" fill="#82C5F4"/><text x="40" y="415" font-family="Georgia,serif" font-size="64" fill="#1A1712">150k+</text><text x="42" y="450" font-family="Georgia,serif" font-size="26" font-style="italic" fill="#1A1712">views</text></svg>'
 };
 var P=[
 {id:"ig",cat:["campaigns","social"],title:"Chapter Instagram & Recruitment Marketing",tag:"Social / Brand",year:"2024",type:"Alpha Kappa Psi, Psi Kappa Chapter",
@@ -320,13 +336,7 @@ var P=[
  brief:"Make content people want to watch and build an audience across more than one platform.",
  strat:"I produced and edited videos with Adobe Photoshop and Vegas Pro and published across YouTube and TikTok.",
  del:["Video editing in Vegas Pro","Graphics and thumbnails in Photoshop","Publishing across YouTube and TikTok"],
- out:["150,000+ cumulative lifetime views.","1,500+ followers across channels."]},
-{id:"walk",cat:["concept","social"],title:"City Photo Walk Series",tag:"Social / Photography",year:"2026",type:"Placeholder concept",ph:true,
- lede:"A placeholder for your concept piece: a recurring social series built on San Francisco street photography.",
- brief:"Create a series with a repeatable template so one person can post consistently without starting from zero each week.",
- strat:"A four-frame grid gives every post the same shape while each walk changes neighborhood and mood. Captions invite viewers to suggest the next route.",
- del:["Four-frame grid template","Caption formula and prompts","Highlight cover set","Posting calendar"],
- out:["Strategic takeaway: a fixed template speeds up production and builds recognition.","Replace this card with your own concept work."]}
+ out:["150,000+ cumulative lifetime views.","1,500+ followers across channels."]}
 ];
 var grid=document.getElementById("grid"),empty=document.getElementById("empty");
 grid.innerHTML=P.map(function(p,i){return '<button class="card rv" style="transition-delay:'+(i*90)+'ms" data-id="'+p.id+'" data-cat="'+p.cat.join(" ")+'"><div class="art">'+(p.id==='ig'?'<video class="akpsi-preview" src="videos/akpsi-preview.mp4" muted loop playsinline preload="metadata" aria-hidden="true"></video>':arts[p.id])+'</div><h3>'+p.title+'</h3><p class="meta">'+p.tag+', '+p.year+'</p>'+(p.ph?'<span class="badge">Placeholder</span>':'')+'</button>'}).join("");
@@ -350,22 +360,36 @@ tabs.forEach(function(t){t.addEventListener("click",function(){
 })});
 var dlg=document.getElementById("modal"),body=document.getElementById("mBody"),last=null;
 function li(a){return a.map(function(x){return "<li>"+x+"</li>"}).join("")}
+// Add real project images here: {src:"images/example.jpg", alt:"Description", caption:"Project context"}.
+// Empty galleries stay hidden until real assets are supplied.
+var galleries={ig:[{"src": "images/akpsi/fall-2024-rush-flyer-front.webp", "alt": "Fall 2024 recruitment flyer — page 1", "caption": "Fall 2024 recruitment flyer — page 1"}, {"src": "images/akpsi/fall-2024-rush-flyer-back.webp", "alt": "Fall 2024 recruitment flyer — page 2", "caption": "Fall 2024 recruitment flyer — page 2"}, {"src": "images/akpsi/newjeans-recruitment.webp", "alt": "NewJeans-inspired recruitment campaign", "caption": "NewJeans-inspired recruitment campaign"}, {"src": "images/akpsi/newjeans-flyer.webp", "alt": "NewJeans-inspired recruitment flyer", "caption": "NewJeans-inspired recruitment flyer"}, {"src": "images/akpsi/spotify-rush.webp", "alt": "Spotify-inspired recruitment design", "caption": "Spotify-inspired recruitment design"}, {"src": "images/akpsi/chapter-graphic.webp", "alt": "Alpha Kappa Psi chapter graphic", "caption": "Alpha Kappa Psi chapter graphic"}, {"src": "images/akpsi/internship-spotlight.webp", "alt": "Internship spotlight", "caption": "Internship spotlight"}, {"src": "images/akpsi/animated-form-header.gif", "alt": "Animated form header", "caption": "Animated form header"}, {"src": "images/akpsi/chapter-homepage.webp", "alt": "Chapter website homepage", "caption": "Chapter website homepage"}, {"src": "images/akpsi/chapter-event.webp", "alt": "Chapter event content", "caption": "Chapter event content"}],design:[],yt:[]};
+function addGallery(id){
+ var items=galleries[id]||[];if(!items.length)return;
+ var section=document.createElement('div');section.className='project-media';
+ var heading=document.createElement('h3');heading.textContent='Creative Gallery';section.appendChild(heading);
+ var gallery=document.createElement('div');gallery.className='media-gallery';
+ items.forEach(function(item){var figure=document.createElement('figure'),a=document.createElement('a'),img=document.createElement('img'),caption=document.createElement('figcaption');a.href=item.src;a.target='_blank';a.rel='noopener noreferrer';img.src=item.src;img.alt=item.alt;img.loading='lazy';caption.textContent=item.caption||'';a.appendChild(img);figure.appendChild(a);figure.appendChild(caption);gallery.appendChild(figure)});
+ section.appendChild(gallery);body.appendChild(section);
+}
 function open(id){
  var p=P.filter(function(x){return x.id===id})[0];if(!p)return;
  document.getElementById("mMeta").textContent=p.tag+", "+p.year+" | "+p.type;
- body.innerHTML='<div class="frame">'+arts[id].replace('xMidYMid slice','xMidYMid meet')+'</div><h2 id="mTitle">'+p.title+'</h2><p class="lede">'+p.lede+'</p><div class="cols"><div><h3>The Brief</h3><p>'+p.brief+'</p></div><div><h3>Audience &amp; Creative Strategy</h3><p>'+p.strat+'</p></div><div><h3>Deliverables</h3><ul>'+li(p.del)+'</ul></div><div><h3>Outcomes &amp; Takeaways</h3><ul>'+li(p.out)+'</ul></div></div>';
+ body.innerHTML=(id==='ig'?'<div class="campaign-frame"><video src="videos/akpsi-preview.mp4" controls muted loop playsinline preload="auto" aria-label="Four-second recruitment campaign video preview"></video></div>':'<div class="frame">'+arts[id].replace('xMidYMid slice','xMidYMid meet')+'</div>')+'<h2 id="mTitle">'+p.title+'</h2><p class="lede">'+p.lede+'</p><div class="cols"><div><h3>The Brief</h3><p>'+p.brief+'</p></div><div><h3>Audience &amp; Creative Strategy</h3><p>'+p.strat+'</p></div><div><h3>Deliverables</h3><ul>'+li(p.del)+'</ul></div><div><h3>Outcomes &amp; Takeaways</h3><ul>'+li(p.out)+'</ul></div></div>';
+
+ addGallery(id);
  if(id==="ig"){
   body.insertAdjacentHTML("beforeend", '<div class="project-links"><h3>Explore the Chapter</h3><div class="project-link-row"><a class="pill" href="https://www.instagram.com/sfsu.akpsi" target="_blank" rel="noopener noreferrer">AKPSI Instagram ↗</a><a class="pill" href="https://akpsi-archive.squarespace.com/" target="_blank" rel="noopener noreferrer">AKPSI Website ↗</a></div></div>');
  }
  last=document.activeElement;
  if(dlg.showModal){dlg.showModal()}else{dlg.setAttribute("open","")}
  document.body.classList.add("lock");dlg.scrollTop=0;
+ var v=body.querySelector(".campaign-frame video");if(v){v.muted=true;if(preview)preview.pause();if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches)v.play().catch(function(){});}
 }
 function close(){if(dlg.close)dlg.close();else dlg.removeAttribute("open")}
 grid.addEventListener("click",function(e){var c=e.target.closest(".card");if(c)open(c.dataset.id)});
 document.getElementById("mClose").addEventListener("click",close);
 dlg.addEventListener("click",function(e){if(e.target===dlg)close()});
-dlg.addEventListener("close",function(){document.body.classList.remove("lock");if(last&&last.focus)last.focus()});
+dlg.addEventListener("close",function(){body.querySelectorAll("video").forEach(function(v){v.pause()});if(preview&&!motion.matches&&preview.getBoundingClientRect().top<window.innerHeight&&preview.getBoundingClientRect().bottom>0)playPreview();document.body.classList.remove("lock");if(last&&last.focus)last.focus()});
 var burger=document.querySelector(".burger"),menu=document.getElementById("menu");
 function setMenu(o){menu.classList.toggle("open",o);burger.setAttribute("aria-expanded",o);burger.textContent=o?"Close":"Menu"}
 burger.addEventListener("click",function(){setMenu(!menu.classList.contains("open"))});
@@ -416,7 +440,7 @@ else{var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.is
 if("IntersectionObserver" in window){
  var ls=[].slice.call(document.querySelectorAll(".menu a"));
  var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){ls.forEach(function(l){l.classList.toggle("on",l.getAttribute("href")==="#"+e.target.id)})}})},{rootMargin:"-45% 0px -50% 0px"});
- ["work","exp","about","contact"].forEach(function(id){so.observe(document.getElementById(id))});
+ ["work","services","exp","about","contact"].forEach(function(id){so.observe(document.getElementById(id))});
 }
 })();
 </script>
