@@ -138,7 +138,7 @@ body.lock{overflow:hidden}
 @media (prefers-reduced-motion:no-preference){.pop:not([hidden]){animation:popin .25s cubic-bezier(.2,.8,.2,1)}}
 @keyframes popin{from{opacity:0;transform:translateY(-8px) scale(.97)}}
 .pop .top{display:flex;gap:1rem;align-items:center}
-.av{width:64px;height:64px;border-radius:50%;object-fit:cover;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;font:400 1.7rem var(--serif);flex:none}
+.av{width:64px;height:64px;border-radius:50%;object-fit:cover;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;font:400 1.7rem var(--serif);flex:none;overflow:hidden}.av img{display:block;width:100%;height:100%;object-fit:cover}
 .pop h3{font-size:2.4rem}
 .pop .av{width:96px;height:96px;font-size:2.6rem}
 .pop .hl{color:var(--mute);font-size:1.05rem;line-height:1.35;margin-top:.3rem}
@@ -180,6 +180,12 @@ dialog[open] .frame svg{animation:zoomin .45s ease-out}
 @media(max-width:900px){.services-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.services-grid,.media-gallery{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.service{transition:none}.service:hover{transform:none}}
 .campaign-frame{display:flex;justify-content:center;align-items:center}.campaign-frame video{display:block;width:auto;height:auto;max-width:100%;max-height:62vh;object-fit:contain;border-radius:6px;background:#14120F}
+
+.hero-intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,290px);column-gap:clamp(1.5rem,4vw,3.5rem);align-items:center}
+.hero-intro h1{grid-column:1/-1}
+.hero-copy{min-width:0}
+.hero-portrait{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border:1px solid var(--line);border-radius:18px;justify-self:end;margin-top:1.75rem}
+@media(max-width:720px){.hero-intro{grid-template-columns:1fr}.hero-intro h1{grid-column:auto}.hero-portrait{width:min(100%,220px);justify-self:start;grid-row:2;margin-top:1.25rem}}
 </style>
 </head>
 <body>
@@ -204,7 +210,7 @@ dialog[open] .frame svg{animation:zoomin .45s ease-out}
 <div class="pop" id="li-pop" role="dialog" aria-modal="true" aria-label="LinkedIn profile preview" tabindex="-1" hidden>
   <button class="pill popx" id="li-x" type="button">Close</button>
   <div class="top">
-    <div class="av" aria-hidden="true">IW</div>
+    <div class="av"><img src="images/headshot.webp" alt="Headshot of Isaac Wong"></div>
     <div><h3>Isaac Wong</h3><p class="hl">Marketing student at San Francisco State University | Graphic design and social content</p></div>
   </div>
   <p class="bio">Third-year Business Administration student concentrating in Marketing. Former Vice President of Marketing for Alpha Kappa Psi at SFSU. Looking for marketing and design internships.</p>
@@ -218,9 +224,14 @@ dialog[open] .frame svg{animation:zoomin .45s ease-out}
 <main id="top">
 <div class="hero">
   <div class="wrap">
+    <div class="hero-intro">
     <h1><span class="w"><span style="--i:0">Hey,</span></span> <span class="w"><span style="--i:1">I’m</span></span> <span class="w"><span style="--i:2"><i>Isaac.</i></span></span></h1>
+    <div class="hero-copy">
     <p class="sub">I’m a San Francisco-based marketing student with a passion for graphic design, content creation and brand storytelling. I turn ideas into posts, posters and campaigns that people actually stop for. Through my leadership in Alpha Kappa Psi – Psi Kappa Chapter at SFSU, I’ve helped grow chapter membership, strengthen its brand identity and expand its social media presence.</p>
     <div class="cta"><a class="btn dark" href="#work">See the work</a><button class="btn" id="li-btn2" type="button" aria-expanded="false" aria-controls="li-pop"><span class="linkedin-icon" aria-hidden="true">in</span>LinkedIn</button></div>
+    </div>
+    <img class="hero-portrait" src="images/headshot.webp" alt="Isaac Wong" width="800" height="800">
+    </div>
     <div class="strip" role="list" aria-label="Results from my resume">
       <div class="frame-s" role="listitem"><b>370k+</b><span>lifetime views on YouTube and TikTok</span></div>
       <div class="frame-s" role="listitem"><b>25+</b><span>recurring freelance design clients</span></div>
