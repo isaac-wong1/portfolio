@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#F1ECE1;--panel:#E6DFD0;--ink:#1A1712;--mute:#5C584E;--line:#CFC7B5;--amber:#F5B21A;--on-amber:#1A1712;
+:root{--bg:#F1ECE1;--panel:#E6DFD0;--ink:#1A1712;--mute:#5C584E;--line:#CFC7B5;--accent:#82C5F4;--on-accent:#1A1712;
 --serif:"Instrument Serif",Georgia,"Times New Roman",serif;--sans:"Outfit",system-ui,-apple-system,"Segoe UI",sans-serif;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14120F;--panel:#1E1B16;--ink:#F1ECE1;--mute:#A9A398;--line:#3A352C;color-scheme:dark}}
@@ -20,16 +20,16 @@ body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 var(-
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
 h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.02;margin:0}
 p{margin:0}a{color:inherit}
-:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:2px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:2px}
 .wrap{width:min(1160px,100% - 2.5rem);margin-inline:auto}
-.skip{position:absolute;left:-999px;top:0;background:var(--amber);color:var(--on-amber);padding:.6rem 1rem;z-index:60}
+.skip{position:absolute;left:-999px;top:0;background:var(--accent);color:var(--on-accent);padding:.6rem 1rem;z-index:60}
 .skip:focus{left:1rem;top:1rem}
 header.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:var(--bg);border-bottom:1px solid var(--line)}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:1rem}
 .brand{font-family:var(--serif);font-size:1.6rem;text-decoration:none}
 .menu{display:flex;gap:1.6rem;list-style:none;margin:0;padding:0;align-items:center}
 .menu a{text-decoration:none;font-weight:500;padding:.4rem 0;border-bottom:2px solid transparent}
-.menu a:hover,.menu a.on{border-color:var(--amber)}
+.menu a:hover,.menu a.on{border-color:var(--accent)}
 .pill{background:none;border:1.5px solid var(--line);color:var(--ink);border-radius:999px;padding:.4rem .95rem;font:500 .92rem var(--sans);cursor:pointer}
 .pill:hover{border-color:var(--ink)}
 .burger{display:none}
@@ -44,13 +44,13 @@ header.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;backgroun
 .hero h1{font-size:clamp(3.6rem,13vw,11rem);letter-spacing:-.03em}
 .hero h1 i{font-style:italic}
 .hero p.sub{margin-top:1.75rem;max-width:36rem;font-size:1.2rem;color:var(--mute)}
-.btn{display:inline-block;margin-top:1.75rem;background:var(--amber);color:var(--on-amber);text-decoration:none;font-weight:600;padding:.95rem 1.7rem;border-radius:999px;border:0;cursor:pointer;font:600 1rem var(--sans)}
+.btn{display:inline-block;margin-top:1.75rem;background:var(--accent);color:var(--on-accent);text-decoration:none;font-weight:600;padding:.95rem 1.7rem;border-radius:999px;border:0;cursor:pointer;font:600 1rem var(--sans)}
 .btn:hover{filter:brightness(1.06)}
 .strip{margin-top:3rem;background:#14120F;color:#F1ECE1;padding:22px 0;position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding-inline:10px}
 .strip::before,.strip::after{content:"";position:absolute;left:0;right:0;height:10px;background:radial-gradient(circle,var(--bg) 3px,transparent 3.5px) 0 0/22px 10px repeat-x}
 .strip::before{top:6px}.strip::after{bottom:6px}
 .frame-s{border:1px solid #3A352C;padding:1.2rem 1rem;min-height:150px;display:flex;flex-direction:column;justify-content:space-between}
-.frame-s b{font:400 clamp(2.2rem,5vw,3.8rem)/1 var(--serif);color:var(--amber)}
+.frame-s b{font:400 clamp(2.2rem,5vw,3.8rem)/1 var(--serif);color:var(--accent)}
 .frame-s span{font-size:.95rem;color:#CFC8BA}
 @media (max-width:720px){.strip{grid-template-columns:1fr 1fr}}
 .ticker{overflow:hidden;border-block:1px solid var(--line);padding:.8rem 0;white-space:nowrap;font:500 .9rem var(--sans);letter-spacing:.08em}
@@ -64,22 +64,24 @@ section{padding:clamp(3.5rem,7vw,6rem) 0}
 .tab[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1.75rem}
 .card{all:unset;box-sizing:border-box;display:block;cursor:pointer;text-align:left}
-.card:focus-visible{outline:3px solid var(--amber);outline-offset:5px}
+.card:focus-visible{outline:3px solid var(--accent);outline-offset:5px}
+.card .art video{display:block;width:100%;height:100%;object-fit:contain;background:#14120F;pointer-events:none}
 .card .art{aspect-ratio:4/5;overflow:hidden;border-radius:3px;transition:transform .35s}
 .card:hover .art{transform:translateY(-6px) rotate(-.6deg)}
 .card h3{font-size:1.65rem;margin-top:1rem}
 .card .meta{color:var(--mute);font-size:.95rem;margin-top:.3rem}
 .card[hidden]{display:none}
 svg{display:block;width:100%;height:100%}
-.badge{display:inline-block;margin-top:.5rem;background:var(--amber);color:var(--on-amber);font-weight:600;font-size:.8rem;padding:.15rem .6rem;border-radius:999px}
+.badge{display:inline-block;margin-top:.5rem;background:var(--accent);color:var(--on-accent);font-weight:600;font-size:.8rem;padding:.15rem .6rem;border-radius:999px}
 .empty{color:var(--mute)}
-#exp{background:var(--panel)}
+#exp{background:#1E1B16;color:#FFFFFF;--line:#3A352C;--mute:#A9A398}
 .exp{list-style:none;margin:0;padding:0}
 .exp li{display:grid;grid-template-columns:11rem 1fr;gap:1rem 2rem;padding:1.5rem 0;border-top:1px solid var(--line)}
 .exp li:last-child{border-bottom:1px solid var(--line)}
-.exp .when{color:var(--mute)}
-.exp h3{font-size:1.7rem}
+.exp .when{color:var(--accent)}
+.exp h3{font-size:1.7rem;color:#FFFFFF;font-weight:700}
 .exp p{color:var(--mute);margin-top:.4rem;max-width:44rem}
+.exp p.org{color:var(--accent)}
 .exp ul{margin:.8rem 0 0;padding-left:1.1rem;color:var(--mute);max-width:44rem}
 .exp ul li{display:list-item;border:0;padding:.2rem 0}
 .exp ul li:last-child{border:0}
@@ -95,7 +97,7 @@ svg{display:block;width:100%;height:100%}
 #contact p.sub{color:#CFC8BA;margin-top:1rem}
 .chips{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:2rem}
 .chip{background:transparent;color:#F1ECE1;border:1.5px solid #5A5446;border-radius:999px;padding:.6rem 1.2rem;font:500 1rem var(--sans);cursor:pointer}
-.chip[aria-pressed="true"]{background:var(--amber);color:var(--on-amber);border-color:var(--amber)}
+.chip[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
 #contact .row{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;margin-top:1.5rem}
 #contact .btn{margin-top:0}
 #contact .btn.ghost{background:transparent;color:#F1ECE1;border:1.5px solid #F1ECE1}
@@ -110,7 +112,8 @@ dialog[open]{animation:pop .25s ease-out}
 .mhead{display:flex;justify-content:space-between;align-items:center;padding:1rem 1.25rem;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:2}
 .mhead .meta{color:var(--mute);font-size:.95rem}
 .mbody{padding:1.5rem 1.25rem 2.25rem}
-.frame{aspect-ratio:16/10;border-radius:6px;overflow:hidden;background:var(--panel)}
+.frame{width:min(100%, 400px, 48vh);margin-inline:auto;aspect-ratio:4/5;border-radius:6px;overflow:hidden;background:var(--panel)}
+.frame svg,.frame img{display:block;width:100%;height:100%;object-fit:contain}
 .mbody h2{font-size:clamp(2rem,5vw,3.2rem);margin:1.6rem 0 .4rem}
 .lede{color:var(--mute);max-width:44rem}
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:2rem 3rem;margin-top:2rem}
@@ -133,14 +136,14 @@ body.lock{overflow:hidden}
 @media (prefers-reduced-motion:no-preference){.pop:not([hidden]){animation:popin .25s cubic-bezier(.2,.8,.2,1)}}
 @keyframes popin{from{opacity:0;transform:translateY(-8px) scale(.97)}}
 .pop .top{display:flex;gap:1rem;align-items:center}
-.av{width:64px;height:64px;border-radius:50%;object-fit:cover;background:var(--amber);color:var(--on-amber);display:grid;place-items:center;font:400 1.7rem var(--serif);flex:none}
+.av{width:64px;height:64px;border-radius:50%;object-fit:cover;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;font:400 1.7rem var(--serif);flex:none}
 .pop h3{font-size:2.4rem}
 .pop .av{width:96px;height:96px;font-size:2.6rem}
 .pop .hl{color:var(--mute);font-size:1.05rem;line-height:1.35;margin-top:.3rem}
 .pop .bio{margin-top:1.5rem;font-size:1.15rem}
 .pop ul{list-style:none;margin:1rem 0 0;padding:0;font-size:.95rem}.pop li+li{margin-top:.35rem}
 .pop .btn{margin-top:1.1rem;display:block;text-align:center;padding:.7rem 1rem}
-.prog{position:fixed;left:0;top:env(safe-area-inset-top,0px);height:3px;width:100%;background:var(--amber);transform:scaleX(0);transform-origin:left;z-index:50;pointer-events:none}
+.prog{position:fixed;left:0;top:env(safe-area-inset-top,0px);height:3px;width:100%;background:var(--accent);transform:scaleX(0);transform-origin:left;z-index:50;pointer-events:none}
 .w{display:inline-block;overflow:hidden;vertical-align:bottom;padding:0 .08em .08em 0}
 .w>span{display:inline-block;transform:translateY(105%);animation:up .9s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i)*120ms + 150ms)}
 @keyframes up{to{transform:none}}
@@ -152,12 +155,16 @@ body.lock{overflow:hidden}
 @keyframes adv{to{opacity:1;transform:none}}
 .btn{transition:transform .2s,filter .2s}.btn:hover{transform:translateY(-2px)}
 .card .art svg{transition:transform .7s cubic-bezier(.2,.8,.2,1)}.card:hover .art svg{transform:scale(1.07)}
-dialog[open] .frame svg{animation:zoomin 1s cubic-bezier(.2,.8,.2,1)}
-@keyframes zoomin{from{transform:scale(1.15)}}
+dialog[open] .frame svg{animation:zoomin .45s ease-out}
+@keyframes zoomin{from{opacity:0;transform:scale(.98)}to{opacity:1;transform:none}}
 .cols>div{animation:rise .55s cubic-bezier(.2,.8,.2,1) both}
 .cols>div:nth-child(1){animation-delay:.1s}.cols>div:nth-child(2){animation-delay:.18s}.cols>div:nth-child(3){animation-delay:.26s}.cols>div:nth-child(4){animation-delay:.34s}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}dialog[open]{animation:none}.card .art,.card .art svg,.btn{transition:none}.ticker div{animation:none;padding-left:0}.ticker{overflow:auto}body{transition:none}.w>span{transform:none;animation:none}.hero p.sub,.hero .btn{opacity:1;transform:none;animation:none}.strip .frame-s,.strip.in .frame-s{opacity:1;transform:none;animation:none}.cols>div,dialog[open] .frame svg{animation:none}.prog{display:none}}
+ .project-links{margin-top:2rem;padding-top:1.5rem;border-top:1px solid var(--line)}
+.project-links h3{font-size:1.5rem;margin-bottom:.85rem}
+.project-link-row{display:flex;flex-wrap:wrap;gap:.65rem}
+.project-link-row a{text-decoration:none;display:inline-block}
 </style>
 </head>
 <body>
@@ -196,13 +203,13 @@ dialog[open] .frame svg{animation:zoomin 1s cubic-bezier(.2,.8,.2,1)}
 <div class="hero">
   <div class="wrap">
     <h1><span class="w"><span style="--i:0">Hey,</span></span> <span class="w"><span style="--i:1">I’m</span></span> <span class="w"><span style="--i:2"><i>Isaac.</i></span></span></h1>
-    <p class="sub">I’m a San Francisco marketing student who designs what he markets. I turn ideas into posts, posters and campaigns that people actually stop for.</p>
-    <div class="cta"><a class="btn" href="#work">See the work</a><button class="btn dark" id="li-btn2" type="button" aria-expanded="false" aria-controls="li-pop"><span class="linkedin-icon" aria-hidden="true">in</span>LinkedIn</button></div>
+    <p class="sub">I’m a San Francisco-based marketing student with a passion for graphic design, content creation and brand storytelling. I turn ideas into posts, posters and campaigns that people actually stop for. Through my leadership in Alpha Kappa Psi – Psi Kappa Chapter at SFSU, I’ve helped grow chapter membership, strengthen its brand identity and expand its social media presence.</p>
+    <div class="cta"><a class="btn dark" href="#work">See the work</a><button class="btn" id="li-btn2" type="button" aria-expanded="false" aria-controls="li-pop"><span class="linkedin-icon" aria-hidden="true">in</span>LinkedIn</button></div>
     <div class="strip" role="list" aria-label="Results from my resume">
+      <div class="frame-s" role="listitem"><b>150k+</b><span>lifetime views on YouTube and TikTok</span></div>
+      <div class="frame-s" role="listitem"><b>25+</b><span>recurring freelance design clients</span></div>
       <div class="frame-s" role="listitem"><b>10k+</b><span>people reached on the chapter Instagram</span></div>
       <div class="frame-s" role="listitem"><b>300%</b><span>increase in chapter membership</span></div>
-      <div class="frame-s" role="listitem"><b>25+</b><span>recurring freelance design clients</span></div>
-      <div class="frame-s" role="listitem"><b>150k+</b><span>lifetime views on YouTube and TikTok</span></div>
     </div>
   </div>
 </div>
@@ -211,7 +218,7 @@ dialog[open] .frame svg{animation:zoomin 1s cubic-bezier(.2,.8,.2,1)}
 <section id="work">
   <div class="wrap">
     <div class="sec-head">
-      <h2>Selected work</h2>
+      <h2>Selected Work</h2>
       <div class="tabs" role="group" aria-label="Filter projects">
         <button class="tab" data-f="all" aria-pressed="true">All</button>
         <button class="tab" data-f="campaigns" aria-pressed="false">Campaigns</button>
@@ -226,11 +233,11 @@ dialog[open] .frame svg{animation:zoomin 1s cubic-bezier(.2,.8,.2,1)}
 
 <section id="exp">
   <div class="wrap">
-    <div class="sec-head"><h2>Where I’ve been</h2></div>
+    <div class="sec-head"><h2>Where I’ve Been</h2></div>
     <ul class="exp">
+      <li class="rv"><div class="when">Feb 2021 to Present</div><div><h3>Freelance Graphic Designer</h3><p>Run an online design business, providing personalized, collaborative service to 25+ recurring clients.</p></div></li>
       
-      <li class="rv"><div class="when">May to Dec 2024</div><div><h3>Vice President of Marketing</h3><p>Alpha Kappa Psi, Psi Kappa Chapter at SFSU</p><ul><li>Ran the chapter Instagram with curated content that reached over 10k people and drove a 300% increase in chapter membership.</li><li>Designed flyers, banners, posters and a bulletin board to carry key messages across Instagram, TikTok and campus.</li><li>Managed the chapter website so content and design stayed current.</li></ul></div></li><li class="rv"><div class="when">Dec 2023 to May 2024</div><div><h3>Director of Marketing</h3><p>Alpha Kappa Psi, Psi Kappa Chapter at SFSU</p><ul><li>Worked on strategic marketing initiatives to raise the chapter’s brand visibility and engagement.</li><li>Helped plan and run recruitment campaigns that attracted new members and strengthened the chapter’s reputation.</li><li>Partnered with the executive board to plan and promote events, which increased attendance and participation.</li></ul></div></li><li class="rv"><div class="when">Sep to Dec 2023</div><div><h3>Marketing Coordinator</h3><p>Alpha Kappa Psi, Psi Kappa Chapter at SFSU</p><ul><li>Produced graphics, videos and written materials that showcased the class’s identity and achievements.</li><li>Planned and ran targeted marketing strategies to raise the class’s visibility and engagement.</li><li>Introduced creative initiatives that strengthened the class’s brand and built unity among members.</li></ul></div></li>
-      <li class="rv"><div class="when">Feb 2021 to Aug 2022</div><div><h3>Freelance Graphic Designer</h3><p>Started an online design business and kept 25+ clients coming back with personal, collaborative service.</p></div></li>
+      <li class="rv"><div class="when">May to Dec 2024</div><div><h3>Vice President of Marketing</h3><p class="org">Alpha Kappa Psi, Psi Kappa Chapter at SFSU</p><ul><li>Ran the chapter Instagram with curated content that reached over 10k people and drove a 300% increase in chapter membership.</li><li>Designed flyers, banners, posters and a bulletin board to carry key messages across Instagram, TikTok and campus.</li><li>Managed the chapter website so content and design stayed current.</li></ul></div></li><li class="rv"><div class="when">Dec 2023 to May 2024</div><div><h3>Director of Marketing</h3><p class="org">Alpha Kappa Psi, Psi Kappa Chapter at SFSU</p><ul><li>Worked on strategic marketing initiatives to raise the chapter’s brand visibility and engagement.</li><li>Helped plan and run recruitment campaigns that attracted new members and strengthened the chapter’s reputation.</li><li>Partnered with the executive board to plan and promote events, which increased attendance and participation.</li></ul></div></li><li class="rv"><div class="when">Sep to Dec 2023</div><div><h3>Marketing Coordinator</h3><p class="org">Alpha Kappa Psi, Psi Kappa Chapter at SFSU</p><ul><li>Produced graphics, videos and written materials that showcased the class’s identity and achievements.</li><li>Planned and ran targeted marketing strategies to raise the class’s visibility and engagement.</li><li>Introduced creative initiatives that strengthened the class’s brand and built unity among members.</li></ul></div></li>
       <li class="rv"><div class="when">Aug 2020 to Aug 2023</div><div><h3>YouTube and TikTok Creator</h3><p>Edited and designed content in Vegas Pro and Photoshop for an audience of 1,500+ followers.</p></div></li>
       <li class="rv"><div class="when">Expected May 2027</div><div><h3>San Francisco State University</h3><p>B.S. in Business Administration, Marketing concentration. GPA 3.78.</p></div></li>
     </ul>
@@ -251,7 +258,7 @@ dialog[open] .frame svg{animation:zoomin 1s cubic-bezier(.2,.8,.2,1)}
       <ul class="tools"><li>Social content</li><li>Brand and flyer design</li><li>Event promotion</li><li>Leading teams</li></ul>
       <h3>Languages</h3>
       <ul class="tools"><li>English</li><li>Cantonese</li></ul>
-      <h3>Off the clock</h3>
+      <h3>Off the Clock</h3>
       <p style="color:var(--mute)">Photography, gaming and watching how social platforms shape culture.</p>
     </div>
   </div>
@@ -259,7 +266,7 @@ dialog[open] .frame svg{animation:zoomin 1s cubic-bezier(.2,.8,.2,1)}
 
 <section id="contact">
   <div class="wrap">
-    <h2>Want to make something?</h2>
+    <h2>Want to Make Something?</h2>
     <p class="sub">Pick what brings you here and I’ll start the email for you.</p>
     <div class="chips" role="group" aria-label="Reason for contact">
       <button class="chip" type="button" aria-pressed="true" data-s="Hiring: marketing or design internship">I’m hiring</button>
@@ -290,10 +297,10 @@ dialog[open] .frame svg{animation:zoomin 1s cubic-bezier(.2,.8,.2,1)}
 (function(){
 var F='<rect x="0" y="0" width="400" height="500" fill="none"/>';
 var arts={
-ig:'<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="500" fill="#F5B21A"/><g fill="#1A1712"><rect x="30" y="40" width="100" height="100"/><rect x="150" y="40" width="100" height="100" fill="#F1ECE1"/><rect x="270" y="40" width="100" height="100"/><rect x="30" y="160" width="100" height="100" fill="#F1ECE1"/><rect x="150" y="160" width="100" height="100"/><rect x="270" y="160" width="100" height="100" fill="#F1ECE1"/></g><circle cx="200" cy="210" r="30" fill="#F5B21A"/><text x="30" y="400" font-family="Georgia,serif" font-size="96" fill="#1A1712">10k+</text><text x="32" y="450" font-family="Georgia,serif" font-size="30" font-style="italic" fill="#1A1712">reached</text></svg>',
-design:'<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="500" fill="#1A1712"/><rect x="60" y="70" width="210" height="280" fill="#F1ECE1" transform="rotate(-8 165 210)"/><rect x="120" y="110" width="210" height="280" fill="#F5B21A" transform="rotate(5 225 250)"/><circle cx="225" cy="230" r="58" fill="#1A1712"/><circle cx="225" cy="230" r="22" fill="#F1ECE1"/><text x="40" y="450" font-family="Georgia,serif" font-size="34" font-style="italic" fill="#F1ECE1">made for you</text></svg>',
-yt:'<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="500" fill="#F1ECE1"/><rect x="0" y="0" width="400" height="22" fill="#1A1712"/><rect x="0" y="478" width="400" height="22" fill="#1A1712"/><rect x="40" y="90" width="320" height="200" fill="#1A1712"/><polygon points="175,150 175,230 245,190" fill="#F5B21A"/><rect x="40" y="320" width="320" height="10" fill="#CFC7B5"/><rect x="40" y="320" width="190" height="10" fill="#F5B21A"/><text x="40" y="415" font-family="Georgia,serif" font-size="64" fill="#1A1712">150k+</text><text x="42" y="450" font-family="Georgia,serif" font-size="26" font-style="italic" fill="#1A1712">views</text></svg>',
-walk:'<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="500" fill="#E6DFD0"/><rect x="24" y="24" width="172" height="212" fill="#1A1712"/><rect x="204" y="24" width="172" height="212" fill="#F5B21A"/><rect x="24" y="244" width="172" height="212" fill="#F5B21A"/><rect x="204" y="244" width="172" height="212" fill="#1A1712"/><circle cx="110" cy="130" r="48" fill="none" stroke="#F1ECE1" stroke-width="6"/><path d="M204 236 L290 120 L376 236Z" fill="#1A1712"/><path d="M24 456 L110 340 L196 456Z" fill="#1A1712"/><circle cx="290" cy="350" r="28" fill="#F1ECE1"/></svg>'
+ig:'<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="500" fill="#82C5F4"/><g fill="#1A1712"><rect x="30" y="40" width="100" height="100"/><rect x="150" y="40" width="100" height="100" fill="#F1ECE1"/><rect x="270" y="40" width="100" height="100"/><rect x="30" y="160" width="100" height="100" fill="#F1ECE1"/><rect x="150" y="160" width="100" height="100"/><rect x="270" y="160" width="100" height="100" fill="#F1ECE1"/></g><circle cx="200" cy="210" r="30" fill="#82C5F4"/><text x="30" y="400" font-family="Georgia,serif" font-size="96" fill="#1A1712">10k+</text><text x="32" y="450" font-family="Georgia,serif" font-size="30" font-style="italic" fill="#1A1712">reached</text></svg>',
+design:'<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="500" fill="#1A1712"/><rect x="60" y="70" width="210" height="280" fill="#F1ECE1" transform="rotate(-8 165 210)"/><rect x="120" y="110" width="210" height="280" fill="#82C5F4" transform="rotate(5 225 250)"/><circle cx="225" cy="230" r="58" fill="#1A1712"/><circle cx="225" cy="230" r="22" fill="#F1ECE1"/><text x="40" y="450" font-family="Georgia,serif" font-size="34" font-style="italic" fill="#F1ECE1">made for you</text></svg>',
+yt:'<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="500" fill="#F1ECE1"/><rect x="0" y="0" width="400" height="22" fill="#1A1712"/><rect x="0" y="478" width="400" height="22" fill="#1A1712"/><rect x="40" y="90" width="320" height="200" fill="#1A1712"/><polygon points="175,150 175,230 245,190" fill="#82C5F4"/><rect x="40" y="320" width="320" height="10" fill="#CFC7B5"/><rect x="40" y="320" width="190" height="10" fill="#82C5F4"/><text x="40" y="415" font-family="Georgia,serif" font-size="64" fill="#1A1712">150k+</text><text x="42" y="450" font-family="Georgia,serif" font-size="26" font-style="italic" fill="#1A1712">views</text></svg>',
+walk:'<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="500" fill="#E6DFD0"/><rect x="24" y="24" width="172" height="212" fill="#1A1712"/><rect x="204" y="24" width="172" height="212" fill="#82C5F4"/><rect x="24" y="244" width="172" height="212" fill="#82C5F4"/><rect x="204" y="244" width="172" height="212" fill="#1A1712"/><circle cx="110" cy="130" r="48" fill="none" stroke="#F1ECE1" stroke-width="6"/><path d="M204 236 L290 120 L376 236Z" fill="#1A1712"/><path d="M24 456 L110 340 L196 456Z" fill="#1A1712"/><circle cx="290" cy="350" r="28" fill="#F1ECE1"/></svg>'
 };
 var P=[
 {id:"ig",cat:["campaigns","social"],title:"Chapter Instagram & Recruitment Marketing",tag:"Social / Brand",year:"2024",type:"Alpha Kappa Psi, Psi Kappa Chapter",
@@ -302,7 +309,7 @@ var P=[
  strat:"Content was curated for a student audience and shaped to connect with them on Instagram and TikTok. Flyers, banners, posters and a bulletin board carried the same message in person, and the website was kept up to date so every channel told one story.",
  del:["Instagram content and account management","Flyers, banners and posters","Bulletin board display","Chapter website updates","Recruitment campaign support"],
  out:["Reached over 10k people through the chapter Instagram.","Chapter membership grew by 300%.","Strategic takeaway: one consistent look across online and in-person channels."]},
-{id:"design",cat:["social"],title:"Freelance Graphic Design Studio",tag:"Visual / Client work",year:"2021 to 2022",type:"Client work",
+{id:"design",cat:["social"],title:"Freelance Graphic Design Studio",tag:"Visual / Client work",year:"2021 to Present",type:"Client work",
  lede:"An online design business built on custom visuals and long-term client relationships.",
  brief:"Launch a design business and deliver visuals that help a wide range of clients get noticed.",
  strat:"I worked closely with each client to understand their goals and designed to match, which turned one-off jobs into repeat work.",
@@ -322,7 +329,18 @@ var P=[
  out:["Strategic takeaway: a fixed template speeds up production and builds recognition.","Replace this card with your own concept work."]}
 ];
 var grid=document.getElementById("grid"),empty=document.getElementById("empty");
-grid.innerHTML=P.map(function(p,i){return '<button class="card rv" style="transition-delay:'+(i*90)+'ms" data-id="'+p.id+'" data-cat="'+p.cat.join(" ")+'"><div class="art">'+arts[p.id]+'</div><h3>'+p.title+'</h3><p class="meta">'+p.tag+', '+p.year+'</p>'+(p.ph?'<span class="badge">Placeholder</span>':'')+'</button>'}).join("");
+grid.innerHTML=P.map(function(p,i){return '<button class="card rv" style="transition-delay:'+(i*90)+'ms" data-id="'+p.id+'" data-cat="'+p.cat.join(" ")+'"><div class="art">'+(p.id==='ig'?'<video class="akpsi-preview" src="videos/akpsi-preview.mp4" muted loop playsinline preload="metadata" aria-hidden="true"></video>':arts[p.id])+'</div><h3>'+p.title+'</h3><p class="meta">'+p.tag+', '+p.year+'</p>'+(p.ph?'<span class="badge">Placeholder</span>':'')+'</button>'}).join("");
+var preview=grid.querySelector('.akpsi-preview');
+if(preview){
+  preview.muted=true;
+  var motion=window.matchMedia('(prefers-reduced-motion: reduce)');
+  var playPreview=function(){if(!motion.matches)preview.play().catch(function(){});};
+  var stopPreview=function(){preview.pause();};
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting)playPreview();else stopPreview();});},{threshold:.25}).observe(preview);
+  }else{playPreview();}
+  document.addEventListener('visibilitychange',function(){if(document.hidden)stopPreview();else if(preview.getBoundingClientRect().top<window.innerHeight&&preview.getBoundingClientRect().bottom>0)playPreview();});
+}
 var tabs=[].slice.call(document.querySelectorAll(".tab"));
 tabs.forEach(function(t){t.addEventListener("click",function(){
  tabs.forEach(function(x){x.setAttribute("aria-pressed",x===t)});
@@ -335,7 +353,10 @@ function li(a){return a.map(function(x){return "<li>"+x+"</li>"}).join("")}
 function open(id){
  var p=P.filter(function(x){return x.id===id})[0];if(!p)return;
  document.getElementById("mMeta").textContent=p.tag+", "+p.year+" | "+p.type;
- body.innerHTML='<div class="frame">'+arts[id]+'</div><h2 id="mTitle">'+p.title+'</h2><p class="lede">'+p.lede+'</p><div class="cols"><div><h3>The brief</h3><p>'+p.brief+'</p></div><div><h3>Audience &amp; creative strategy</h3><p>'+p.strat+'</p></div><div><h3>Deliverables</h3><ul>'+li(p.del)+'</ul></div><div><h3>Outcomes &amp; takeaways</h3><ul>'+li(p.out)+'</ul></div></div>';
+ body.innerHTML='<div class="frame">'+arts[id].replace('xMidYMid slice','xMidYMid meet')+'</div><h2 id="mTitle">'+p.title+'</h2><p class="lede">'+p.lede+'</p><div class="cols"><div><h3>The Brief</h3><p>'+p.brief+'</p></div><div><h3>Audience &amp; Creative Strategy</h3><p>'+p.strat+'</p></div><div><h3>Deliverables</h3><ul>'+li(p.del)+'</ul></div><div><h3>Outcomes &amp; Takeaways</h3><ul>'+li(p.out)+'</ul></div></div>';
+ if(id==="ig"){
+  body.insertAdjacentHTML("beforeend", '<div class="project-links"><h3>Explore the Chapter</h3><div class="project-link-row"><a class="pill" href="https://www.instagram.com/sfsu.akpsi" target="_blank" rel="noopener noreferrer">AKPSI Instagram ↗</a><a class="pill" href="https://akpsi-archive.squarespace.com/" target="_blank" rel="noopener noreferrer">AKPSI Website ↗</a></div></div>');
+ }
  last=document.activeElement;
  if(dlg.showModal){dlg.showModal()}else{dlg.setAttribute("open","")}
  document.body.classList.add("lock");dlg.scrollTop=0;
