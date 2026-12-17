@@ -121,31 +121,83 @@ dialog[open]{animation:pop .25s ease-out}
 body.lock{overflow:hidden}
 .rv{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
 .rv.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}dialog[open]{animation:none}.card .art{transition:none}.ticker div{animation:none;padding-left:0}.ticker{overflow:auto}body{transition:none}}
+.pop{position:fixed;inset:0;z-index:70;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4.5rem 0 2rem;overflow:auto}
+.pop>*{width:min(520px,100% - 2.5rem)}
+.pop>.popx{width:auto;position:absolute;top:calc(env(safe-area-inset-top,0px) + 16px);right:1.25rem}
+.pop[hidden]{display:none}
+.pill.strong{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cta{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;margin-top:1.75rem}
+.cta .btn{margin-top:0}
+.btn.dark{background:var(--ink);color:var(--bg)}
+.in{display:inline-grid;place-items:center;width:1.4em;height:1.4em;border-radius:4px;background:var(--bg);color:var(--ink);font:700 .8em var(--sans);margin-right:.55rem;vertical-align:middle}
+@media (prefers-reduced-motion:no-preference){.pop:not([hidden]){animation:popin .25s cubic-bezier(.2,.8,.2,1)}}
+@keyframes popin{from{opacity:0;transform:translateY(-8px) scale(.97)}}
+.pop .top{display:flex;gap:1rem;align-items:center}
+.av{width:64px;height:64px;border-radius:50%;object-fit:cover;background:var(--amber);color:var(--on-amber);display:grid;place-items:center;font:400 1.7rem var(--serif);flex:none}
+.pop h3{font-size:2.4rem}
+.pop .av{width:96px;height:96px;font-size:2.6rem}
+.pop .hl{color:var(--mute);font-size:1.05rem;line-height:1.35;margin-top:.3rem}
+.pop .bio{margin-top:1.5rem;font-size:1.15rem}
+.pop ul{list-style:none;margin:1rem 0 0;padding:0;font-size:.95rem}.pop li+li{margin-top:.35rem}
+.pop .btn{margin-top:1.1rem;display:block;text-align:center;padding:.7rem 1rem}
+.prog{position:fixed;left:0;top:env(safe-area-inset-top,0px);height:3px;width:100%;background:var(--amber);transform:scaleX(0);transform-origin:left;z-index:50;pointer-events:none}
+.w{display:inline-block;overflow:hidden;vertical-align:bottom;padding:0 .08em .08em 0}
+.w>span{display:inline-block;transform:translateY(105%);animation:up .9s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i)*120ms + 150ms)}
+@keyframes up{to{transform:none}}
+.hero p.sub,.hero .btn{opacity:0;transform:translateY(12px);animation:fadeup .8s cubic-bezier(.2,.8,.2,1) .65s forwards}
+.hero .btn{animation-delay:.8s}
+@keyframes fadeup{to{opacity:1;transform:none}}
+.strip .frame-s{opacity:0;transform:translateX(48px)}
+.strip.in .frame-s{animation:adv .75s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--n)*140ms)}
+@keyframes adv{to{opacity:1;transform:none}}
+.btn{transition:transform .2s,filter .2s}.btn:hover{transform:translateY(-2px)}
+.card .art svg{transition:transform .7s cubic-bezier(.2,.8,.2,1)}.card:hover .art svg{transform:scale(1.07)}
+dialog[open] .frame svg{animation:zoomin 1s cubic-bezier(.2,.8,.2,1)}
+@keyframes zoomin{from{transform:scale(1.15)}}
+.cols>div{animation:rise .55s cubic-bezier(.2,.8,.2,1) both}
+.cols>div:nth-child(1){animation-delay:.1s}.cols>div:nth-child(2){animation-delay:.18s}.cols>div:nth-child(3){animation-delay:.26s}.cols>div:nth-child(4){animation-delay:.34s}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}dialog[open]{animation:none}.card .art,.card .art svg,.btn{transition:none}.ticker div{animation:none;padding-left:0}.ticker{overflow:auto}body{transition:none}.w>span{transform:none;animation:none}.hero p.sub,.hero .btn{opacity:1;transform:none;animation:none}.strip .frame-s,.strip.in .frame-s{opacity:1;transform:none;animation:none}.cols>div,dialog[open] .frame svg{animation:none}.prog{display:none}}
 </style>
 </head>
 <body>
 <a class="skip" href="#work">Skip to work</a>
+<div class="prog" aria-hidden="true"></div>
 <header class="nav">
   <div class="wrap">
-    <a class="brand" href="#top">isaac wong</a>
+    <a class="brand" href="#top">Isaac Wong</a>
     <button class="pill burger" aria-expanded="false" aria-controls="menu">Menu</button>
     <ul class="menu" id="menu">
       <li><a href="#work">Work</a></li>
       <li><a href="#exp">Experience</a></li>
       <li><a href="#about">About</a></li>
       <li><a href="#contact">Contact</a></li>
+      <li><button class="pill strong" id="li-btn" type="button" aria-expanded="false" aria-controls="li-pop">LinkedIn</button></li>
       <li><button class="pill" id="theme" type="button" aria-pressed="false">Lights off</button></li>
     </ul>
   </div>
 </header>
 
+<div class="pop" id="li-pop" role="dialog" aria-modal="true" aria-label="LinkedIn profile preview" tabindex="-1" hidden>
+  <button class="pill popx" id="li-x" type="button">Close</button>
+  <div class="top">
+    <div class="av" aria-hidden="true">IW</div>
+    <div><h3>Isaac Wong</h3><p class="hl">Marketing student at San Francisco State University | Graphic design and social content</p></div>
+  </div>
+  <p class="bio">Third-year Business Administration student concentrating in Marketing. Former Vice President of Marketing for Alpha Kappa Psi at SFSU. Looking for marketing and design internships.</p>
+  <ul>
+    <li>San Francisco, CA</li>
+    <li><a href="mailto:isaacwong005@gmail.com">isaacwong005@gmail.com</a></li>
+    <li>linkedin.com/in/isaac-wong-iw</li>
+  </ul>
+  <a class="btn" href="https://www.linkedin.com/in/isaac-wong-iw/" target="_blank" rel="noopener">View full profile on LinkedIn</a>
+</div>
 <main id="top">
 <div class="hero">
   <div class="wrap">
-    <h1>Hey, I’m <i>Isaac.</i></h1>
+    <h1><span class="w"><span style="--i:0">Hey,</span></span> <span class="w"><span style="--i:1">I’m</span></span> <span class="w"><span style="--i:2"><i>Isaac.</i></span></span></h1>
     <p class="sub">I’m a San Francisco marketing student who designs what he markets. I turn ideas into posts, posters and campaigns that people actually stop for.</p>
-    <a class="btn" href="#work">See the work</a>
+    <div class="cta"><a class="btn" href="#work">See the work</a><button class="btn dark" id="li-btn2" type="button" aria-expanded="false" aria-controls="li-pop"><span class="in" aria-hidden="true">in</span>LinkedIn</button></div>
     <div class="strip" role="list" aria-label="Results from my resume">
       <div class="frame-s" role="listitem"><b>10k+</b><span>people reached on the chapter Instagram</span></div>
       <div class="frame-s" role="listitem"><b>300%</b><span>increase in chapter membership</span></div>
@@ -270,7 +322,7 @@ var P=[
  out:["Strategic takeaway: a fixed template speeds up production and builds recognition.","Replace this card with your own concept work."]}
 ];
 var grid=document.getElementById("grid"),empty=document.getElementById("empty");
-grid.innerHTML=P.map(function(p){return '<button class="card rv" data-id="'+p.id+'" data-cat="'+p.cat.join(" ")+'"><div class="art">'+arts[p.id]+'</div><h3>'+p.title+'</h3><p class="meta">'+p.tag+', '+p.year+'</p>'+(p.ph?'<span class="badge">Placeholder</span>':'')+'</button>'}).join("");
+grid.innerHTML=P.map(function(p,i){return '<button class="card rv" style="transition-delay:'+(i*90)+'ms" data-id="'+p.id+'" data-cat="'+p.cat.join(" ")+'"><div class="art">'+arts[p.id]+'</div><h3>'+p.title+'</h3><p class="meta">'+p.tag+', '+p.year+'</p>'+(p.ph?'<span class="badge">Placeholder</span>':'')+'</button>'}).join("");
 var tabs=[].slice.call(document.querySelectorAll(".tab"));
 tabs.forEach(function(t){t.addEventListener("click",function(){
  tabs.forEach(function(x){x.setAttribute("aria-pressed",x===t)});
@@ -317,6 +369,25 @@ document.getElementById("copy").addEventListener("click",function(){
  try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(to).then(ok,fb)}else{fb()}}catch(x){fb()}
 });
 document.getElementById("resume").addEventListener("click",function(e){e.preventDefault();copied.textContent="Add your resume link in the HTML."});
+/* linkedin preview */
+var lb=document.getElementById("li-btn"),lp=document.getElementById("li-pop");
+var lb2=document.getElementById("li-btn2"),lt=lb;
+function lpSet(o,t){if(t)lt=t;lp.hidden=!o;lb.setAttribute("aria-expanded",o);lb2.setAttribute("aria-expanded",o);document.body.classList.toggle("lock",o);if(o){setMenu(false);document.getElementById("li-x").focus()}}
+[lb,lb2].forEach(function(b){b.addEventListener("click",function(e){e.stopPropagation();lpSet(true,b)})});
+document.addEventListener("click",function(e){if(e.target===lp)lpSet(false)});
+document.getElementById("li-x").addEventListener("click",function(){lpSet(false);lt.focus()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!lp.hidden){lpSet(false);lt.focus()}});
+
+/* hero strip: film advance + count-up */
+var rm=window.matchMedia("(prefers-reduced-motion: reduce)").matches,strip=document.querySelector(".strip"),fr=[].slice.call(strip.children);
+fr.forEach(function(f,i){f.style.setProperty("--n",i)});
+function count(){fr.forEach(function(f){var b=f.querySelector("b"),m=b.textContent.match(/^(\d+)(.*)$/);if(!m)return;var n=+m[1],s=m[2],t0=null;function step(t){if(t0===null)t0=t;var k=Math.min((t-t0)/1300,1),e=1-Math.pow(1-k,3);b.textContent=Math.round(n*e)+s;if(k<1)requestAnimationFrame(step)}requestAnimationFrame(step)})}
+if(rm||!("IntersectionObserver" in window)){strip.classList.add("in")}
+else{var sio=new IntersectionObserver(function(es){if(es[0].isIntersecting){strip.classList.add("in");count();sio.disconnect()}},{threshold:.3});sio.observe(strip)}
+/* scroll progress */
+var pg=document.querySelector(".prog");
+function prog(){var h=document.documentElement,m=h.scrollHeight-h.clientHeight;pg.style.transform="scaleX("+(m>0?h.scrollTop/m:0)+")"}
+window.addEventListener("scroll",prog,{passive:true});prog();
 /* reveal + active nav */
 var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches,rv=[].slice.call(document.querySelectorAll(".rv"));
 if(reduce||!("IntersectionObserver" in window)){rv.forEach(function(el){el.classList.add("in")})}
