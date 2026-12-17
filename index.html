@@ -206,6 +206,28 @@ dialog[open] .frame svg{animation:zoomin .45s ease-out}
 .back-top{position:fixed;right:clamp(1rem,3vw,2rem);bottom:calc(1.25rem + env(safe-area-inset-bottom,0px));z-index:35;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--accent);color:var(--on-accent);display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 16px #0003;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(10px);transition:opacity .2s,transform .2s,visibility .2s}
 .back-top.visible{opacity:1;visibility:visible;pointer-events:auto;transform:none}.back-top:hover{transform:translateY(-3px)}.back-top svg{width:22px;height:22px}
 @media(prefers-reduced-motion:reduce){.back-top{transition:none}}
+
+/* Portfolio refinements */
+main > section{position:relative;border-top:0!important}
+main > section::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(130,197,244,.8),transparent);pointer-events:none}
+.availability-dot{position:relative;box-shadow:none}
+.availability-dot::after{content:"";position:absolute;inset:-4px;border:1px solid currentColor;border-radius:50%;animation:availability-pulse 2.6s ease-out infinite}
+@keyframes availability-pulse{0%{transform:scale(.7);opacity:.65}75%,100%{transform:scale(1.65);opacity:0}}
+.toolkit{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.65rem;list-style:none;padding:0;margin:0}
+.toolkit li{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.55rem;padding:.8rem .3rem;border:1px solid var(--line);border-radius:8px;text-align:center;font-size:.83rem;line-height:1.3;transition:border-color .2s,transform .2s}
+.toolkit li:hover{border-color:var(--accent);transform:translateY(-2px)}
+.toolkit svg{width:44px;height:44px;flex:none}
+.footer-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding-right:3.5rem}
+.local-clock{display:flex;align-items:center;gap:.5rem;white-space:nowrap;font-variant-numeric:tabular-nums}
+.local-clock svg,#copy svg{width:18px;height:18px;flex:none}
+.local-clock time{color:var(--ink);font-weight:500}
+#contact #copy{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;min-height:44px}
+#contact #copy.is-copied{border-color:#83d6a0;color:#83d6a0}
+#copied{font-size:.9rem;min-width:0}
+@media(max-width:1050px){.nav .wrap{gap:.6rem}.menu{gap:.75rem}}
+@media(max-width:900px){.burger{display:block;min-height:44px}.menu{display:none;position:absolute;left:0;right:0;top:64px;background:var(--bg);flex-direction:column;align-items:stretch;gap:0;padding:.5rem 1.25rem 1rem;border-bottom:1px solid var(--line);max-height:calc(100dvh - 64px);overflow:auto}.menu.open{display:flex}.menu a{display:block;padding:.75rem 0;border-bottom:1px solid var(--line)}.menu .pill{min-height:44px;margin-top:.4rem}}
+@media(max-width:540px){.toolkit{grid-template-columns:repeat(2,minmax(0,1fr))}.toolkit li{padding:.9rem .4rem}.footer-inner{flex-direction:column;align-items:flex-start;gap:.65rem}.hero h1{font-size:clamp(3rem,12vw,5rem)}.grid{grid-template-columns:minmax(0,1fr)}.tabs{gap:.4rem}.tab{min-height:44px}.pop{justify-content:flex-start}.pop h3{font-size:2rem}.pop .av{width:70px;height:70px}.pop .top>div:last-child{min-width:0}.pop .hl{overflow-wrap:anywhere}#contact .row{gap:.7rem}.hero .cta .btn{min-height:44px}.exp-entry summary{min-height:56px}}
+@media(prefers-reduced-motion:reduce){.availability-dot::after{animation:none;opacity:.35}.toolkit li{transition:none}.toolkit li:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -304,8 +326,8 @@ dialog[open] .frame svg{animation:zoomin .45s ease-out}
       <p>I started in graphic design and content creation, moved into marketing, and now I’m a third-year student at San Francisco State looking for marketing and design internships where I can make creative work and learn from what the numbers say.</p>
     </div>
     <div class="rv">
-      <h3>Tools</h3>
-      <ul class="tools"><li>Adobe Photoshop</li><li>Canva</li><li>Vegas Pro</li></ul>
+      <h3>My Creative Toolkit</h3>
+      <ul class="toolkit"><li><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="10" fill="#001e36"/><text x="24" y="32" font-family="Arial,sans-serif" font-size="25" font-weight="600" text-anchor="middle" fill="#31a8ff">Ps</text></svg><span>Photoshop</span></li><li><svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="canva-tool" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#00c4cc"/><stop offset="1" stop-color="#7d2ae8"/></linearGradient></defs><circle cx="24" cy="24" r="24" fill="url(#canva-tool)"/><text x="24" y="32" font-family="Georgia,serif" font-size="30" font-style="italic" text-anchor="middle" fill="white">C</text></svg><span>Canva</span></li><li><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="10" fill="#151c28"/><path d="M9 11h8l8 20 8-20h7L25 39z" fill="#56b5f5"/><path d="M25 31l8-20h7L25 39z" fill="#f1f5ff"/></svg><span>VEGAS Pro</span></li><li><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="10" fill="#00005b"/><text x="24" y="32" font-family="Arial,sans-serif" font-size="25" font-weight="600" text-anchor="middle" fill="#9999ff">Pr</text></svg><span>Premiere Pro</span></li></ul>
       <h3>Strengths</h3>
       <ul class="tools"><li>Social content</li><li>Brand and flyer design</li><li>Event promotion</li><li>Leading teams</li></ul>
       <h3>Languages</h3>
@@ -339,7 +361,7 @@ dialog[open] .frame svg{animation:zoomin .45s ease-out}
     </div>
     <div class="row">
       <a class="btn" id="send" href="#">Write the email</a>
-      <button class="btn ghost" id="copy" type="button">Copy email</button>
+      <button class="btn ghost" id="copy" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Copy Email</span></button>
       <span id="copied" role="status" aria-live="polite"></span>
     </div>
     <span class="mail" id="mail">isaacwong005@gmail.com</span>
@@ -352,7 +374,7 @@ dialog[open] .frame svg{animation:zoomin .45s ease-out}
   </div>
 </section>
 </main>
-<footer><div class="wrap">© 2026 Isaac Wong. Designed and built in San Francisco.</div></footer>
+<footer><div class="wrap footer-inner"><span>© 2026 Isaac Wong. Designed and built in San Francisco.</span><div class="local-clock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2" stroke-linecap="round"/></svg><span>San Francisco · <time id="sf-clock">Pacific Time</time></span></div></div></footer>
 
 <button type="button" class="back-top" id="backTop" aria-label="Back to top" title="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 
@@ -463,7 +485,7 @@ link();
 var chips=[].slice.call(document.querySelectorAll(".chip"));
 chips.forEach(function(c){c.addEventListener("click",function(){chips.forEach(function(x){x.setAttribute("aria-pressed",x===c)});subj=c.dataset.s;link()})});
 document.getElementById("copy").addEventListener("click",function(){
- function ok(){copied.textContent="Email copied";setTimeout(function(){copied.textContent=""},2500)}
+ function ok(){var b=document.getElementById("copy");b.classList.add("is-copied");b.querySelector("span").textContent="Copied!";copied.textContent="Email copied to clipboard.";clearTimeout(b.copyTimer);b.copyTimer=setTimeout(function(){b.classList.remove("is-copied");b.querySelector("span").textContent="Copy Email";copied.textContent=""},2500)}
  function fb(){var a=document.createElement("textarea");a.value=to;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();
   try{document.execCommand("copy")?ok():copied.textContent="Copy failed, select the email below."}catch(x){copied.textContent="Copy failed, select the email below."}document.body.removeChild(a)}
  try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(to).then(ok,fb)}else{fb()}}catch(x){fb()}
@@ -504,5 +526,6 @@ if("IntersectionObserver" in window){
 }
 })();
 </script>
+<script>(function(){var el=document.getElementById('sf-clock');var fmt=new Intl.DateTimeFormat('en-US',{timeZone:'America/Los_Angeles',hour:'numeric',minute:'2-digit',hour12:true,timeZoneName:'short'});function tick(){var now=new Date();el.textContent=fmt.format(now);el.dateTime=now.toISOString()}tick();setInterval(tick,1000)})();</script>
 </body>
 </html>
