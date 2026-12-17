@@ -228,6 +228,8 @@ main > section::before{content:"";position:absolute;top:0;left:0;right:0;height:
 @media(max-width:900px){.burger{display:block;min-height:44px}.menu{display:none;position:absolute;left:0;right:0;top:64px;background:var(--bg);flex-direction:column;align-items:stretch;gap:0;padding:.5rem 1.25rem 1rem;border-bottom:1px solid var(--line);max-height:calc(100dvh - 64px);overflow:auto}.menu.open{display:flex}.menu a{display:block;padding:.75rem 0;border-bottom:1px solid var(--line)}.menu .pill{min-height:44px;margin-top:.4rem}}
 @media(max-width:540px){.toolkit{grid-template-columns:repeat(2,minmax(0,1fr))}.toolkit li{padding:.9rem .4rem}.footer-inner{flex-direction:column;align-items:flex-start;gap:.65rem}.hero h1{font-size:clamp(3rem,12vw,5rem)}.grid{grid-template-columns:minmax(0,1fr)}.tabs{gap:.4rem}.tab{min-height:44px}.pop{justify-content:flex-start}.pop h3{font-size:2rem}.pop .av{width:70px;height:70px}.pop .top>div:last-child{min-width:0}.pop .hl{overflow-wrap:anywhere}#contact .row{gap:.7rem}.hero .cta .btn{min-height:44px}.exp-entry summary{min-height:56px}}
 @media(prefers-reduced-motion:reduce){.availability-dot::after{animation:none;opacity:.35}.toolkit li{transition:none}.toolkit li:hover{transform:none}}
+.beyond-slot:has(img){border-style:solid}.beyond-slot img{object-position:center}.beyond-slot[data-photo-slot="1"] img{object-position:center 62%}@media(max-width:540px){.beyond-grid{grid-template-columns:minmax(0,1fr);gap:1rem;max-width:420px;margin-inline:auto}}
+.beyond-photo{margin:0;min-width:0}.beyond-photo figcaption{margin-top:.75rem;color:var(--mute);font-size:.95rem;line-height:1.45;text-align:center;padding-inline:.25rem}@media(max-width:540px){.beyond-photo figcaption{margin-top:.6rem;margin-bottom:.5rem}}
 </style>
 </head>
 <body>
@@ -343,9 +345,9 @@ main > section::before{content:"";position:absolute;top:0;left:0;right:0;height:
     <div class="sec-head"><h2>Beyond the Work</h2></div>
     <p class="beyond-intro">A glimpse into my life outside of marketing and design.</p>
     <div class="beyond-grid" aria-label="Personal photography gallery">
-      <div class="beyond-slot" data-photo-slot="1"><span>Photo 01</span></div>
-      <div class="beyond-slot" data-photo-slot="2"><span>Photo 02</span></div>
-      <div class="beyond-slot" data-photo-slot="3"><span>Photo 03</span></div>
+      <figure class="beyond-photo"><div class="beyond-slot" data-photo-slot="1"><img src="images/beyond/festival.webp" alt="Festival stage illuminated by colorful lights and fireworks" loading="lazy" decoding="async"></div><figcaption>My first time at Electric Daisy Carnival</figcaption></figure>
+      <figure class="beyond-photo"><div class="beyond-slot" data-photo-slot="2"><img src="images/beyond/automotive.webp" alt="Black Honda photographed at blue hour" loading="lazy" decoding="async"></div><figcaption>I love to go on night drives</figcaption></figure>
+      <figure class="beyond-photo"><div class="beyond-slot" data-photo-slot="3"><img src="images/beyond/music-event.webp" alt="Isaac with another attendee at an outdoor music event" loading="lazy" decoding="async"></div><figcaption>A photo with my favorite Artist</figcaption></figure>
     </div>
   </div>
 </section>
