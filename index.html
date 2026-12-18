@@ -124,6 +124,8 @@ dialog[open]{animation:pop .25s ease-out}
 .mbody{padding:1.5rem 1.25rem 2.25rem}
 .frame{width:min(100%, 400px, 48vh);margin-inline:auto;aspect-ratio:4/5;border-radius:6px;overflow:hidden;background:var(--panel)}
 .frame svg,.frame img{display:block;width:100%;height:100%;object-fit:contain}
+.frame.frame-landscape{width:min(100%, 820px, 105vh);aspect-ratio:16/9}
+.frame.frame-landscape img{object-fit:contain}
 .mbody h2{font-size:clamp(2rem,5vw,3.2rem);margin:1.6rem 0 .4rem}
 .lede{color:var(--mute);max-width:44rem}
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:2rem 3rem;margin-top:2rem}
@@ -485,7 +487,7 @@ function addGallery(id){
 function open(id){
  var p=P.filter(function(x){return x.id===id})[0];if(!p)return;
  document.getElementById("mMeta").textContent=p.tag+", "+p.year+" | "+p.type;
- body.innerHTML=(id==='ig'?'<div class="campaign-frame"><video src="videos/akpsi-preview.mp4" controls muted loop playsinline preload="auto" aria-label="Four-second recruitment campaign video preview"></video></div>':'<div class="frame">'+arts[id].replace('xMidYMid slice','xMidYMid meet')+'</div>')+'<h2 id="mTitle">'+p.title+'</h2><p class="lede">'+p.lede+'</p><div class="cols"><div><h3>The Brief</h3><p>'+p.brief+'</p></div><div><h3>Audience &amp; Creative Strategy</h3><p>'+p.strat+'</p></div><div><h3>Deliverables</h3><ul>'+li(p.del)+'</ul></div><div><h3>Outcomes &amp; Takeaways</h3><ul>'+li(p.out)+'</ul></div></div>';
+ body.innerHTML=(id==='ig'?'<div class="campaign-frame"><video src="videos/akpsi-preview.mp4" controls muted loop playsinline preload="auto" aria-label="Four-second recruitment campaign video preview"></video></div>':'<div class="frame frame-landscape">'+landscapeArts[id]+'</div>')+'<h2 id="mTitle">'+p.title+'</h2><p class="lede">'+p.lede+'</p><div class="cols"><div><h3>The Brief</h3><p>'+p.brief+'</p></div><div><h3>Audience &amp; Creative Strategy</h3><p>'+p.strat+'</p></div><div><h3>Deliverables</h3><ul>'+li(p.del)+'</ul></div><div><h3>Outcomes &amp; Takeaways</h3><ul>'+li(p.out)+'</ul></div></div>';
 
  addGallery(id);
  if(id==="ig"){
