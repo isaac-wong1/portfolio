@@ -709,6 +709,9 @@ function open(id){
  if(id==="ig"){
   body.insertAdjacentHTML("beforeend", '<div class="project-links"><h3>Explore the Chapter</h3><div class="project-link-row"><a class="pill" href="https://www.instagram.com/sfsu.akpsi" target="_blank" rel="noopener noreferrer">AKPSI Instagram ↗</a><a class="pill" href="https://akpsi-archive.squarespace.com/" target="_blank" rel="noopener noreferrer">AKPSI Website ↗</a></div></div>');
  }
+ if(id==="yt"){
+  body.insertAdjacentHTML("beforeend", '<div class="project-links"><h3>Explore My Channels</h3><div class="project-link-row"><a class="pill" href="https://www.youtube.com/@Kraunn/videos" target="_blank" rel="noopener noreferrer">YouTube ↗</a><a class="pill" href="https://www.tiktok.com/@isaacc.wongg" target="_blank" rel="noopener noreferrer">TikTok ↗</a></div></div>');
+ }
  last=document.activeElement;
  if(dlg.showModal){dlg.showModal()}else{dlg.setAttribute("open","")}
  document.body.classList.add("lock");dlg.scrollTop=0;document.getElementById("mClose").focus({preventScroll:true});
